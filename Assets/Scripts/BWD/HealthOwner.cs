@@ -1,0 +1,67 @@
+using System;
+using UnityEngine;
+
+namespace BWD
+{
+    public class HealthOwner : MonoBehaviour, IHealth, IDamageable, IHealable
+    {
+        [SerializeField] private int health = 100;
+        [SerializeField] private int maxHealth = 100;
+
+        public event Action<int> EventTakeDamage;
+        public event Action EventDie;
+        
+        private bool isDead = false;
+
+        void Start()
+        {
+            SetHealth(health);    
+        }
+
+        public int GetHealth()
+        {
+            return health;
+        }
+
+        public void SetHealth(int newHealth)
+        {
+            health = Mathf.Clamp(newHealth, 0, maxHealth);
+            HealthKill();
+        }
+
+        public void TakeDamage(int damage)
+        {
+            if (isDead || damage <= 0)
+                return;
+                
+            SetHealth(health - damage);
+            EventTakeDamage?.Invoke(damage);
+        }
+
+        public void TakeHeal(int healAmount)
+        {
+            if (isDead || healAmount <= 0)
+                return;
+         
+            SetHealth(health + healAmount);
+        }
+
+        private void HealthKill()
+        {
+            if (health == 0)
+            {
+                Die();
+            }            
+        }
+
+        private void Die()
+        {
+            if (isDead)
+                return;
+            
+            health = 0;
+            isDead = true;
+            EventDie?.Invoke();
+        }
+    }
+}
