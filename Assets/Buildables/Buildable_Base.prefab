@@ -90,6 +90,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7415327678024338280}
+  - component: {fileID: 3694467637959863601}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -112,6 +113,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3714841923111432866}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3694467637959863601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4867489796724484058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30d82355ee44ce3946b27f2c1de580a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildable: {fileID: 5558743714050052697}
+  spriteColorSettings:
+  - VisualRenderer: {fileID: 0}
+    DefaultColor: {r: 1, g: 1, b: 1, a: 1}
+    CanPlace: {r: 0.25, g: 1, b: 0.49684834, a: 0.5882353}
+    Obstructed: {r: 0.990566, g: 0.13550198, b: 0.24528351, a: 0.5882353}
+  audioSource: {fileID: 0}
+  audioSettings:
+    BuildSucess: {fileID: 0}
+    BuildFail: {fileID: 0}
 --- !u!1 &5865409387505503375
 GameObject:
   m_ObjectHideFlags: 0

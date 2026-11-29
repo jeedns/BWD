@@ -6,8 +6,10 @@ namespace BWD
     [RequireComponent(typeof(Collider2D))]
     public class BuildObstruction : MonoBehaviour
     {
-        private Collider2D obstructionCollider;
+        public event Action EventObstructed;
+        public event Action EventFree;
 
+        private Collider2D obstructionCollider;
         private int colliderCount = 0;
         
         public bool IsObstructed => colliderCount > 0;
@@ -21,6 +23,11 @@ namespace BWD
         void OnTriggerEnter2D(Collider2D other)
         {
             colliderCount++;
+
+            if (colliderCount == 1)
+            {
+                EventObstructed?.Invoke();    
+            }
         }
 
         void OnTriggerExit2D(Collider2D other)
@@ -31,6 +38,11 @@ namespace BWD
             }
             
             colliderCount = Mathf.Max(colliderCount - 1, 0);
+
+            if (colliderCount == 0)
+            {
+                EventFree?.Invoke();
+            }
         }
     }
 }

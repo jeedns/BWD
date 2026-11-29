@@ -116,6 +116,7 @@ namespace BWD
             {
                 selectedBuildSlot = newSlot;
                 currentSelectedBuildable = Instantiate(buildablePrefabs[selectedBuildSlot], cursorWorldPosition, Quaternion.identity);
+                currentSelectedBuildable.EnterAdjustableMode();
                 EventSelectBuildableSlot?.Invoke();
             }
         }

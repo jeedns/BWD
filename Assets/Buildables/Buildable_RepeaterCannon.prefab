@@ -215,6 +215,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].CanPlace.a
+      value: 0.5882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].CanPlace.b
+      value: 0.49684834
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].CanPlace.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].CanPlace.r
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].Obstructed.a
+      value: 0.5882353
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].Obstructed.b
+      value: 0.24528351
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].Obstructed.g
+      value: 0.13550198
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].Obstructed.r
+      value: 0.990566
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[0].VisualRenderer
+      value: 
+      objectReference: {fileID: 4871830948550151522}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].DefaultColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].DefaultColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].DefaultColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].DefaultColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: spriteColorSettings.Array.data[1].VisualRenderer
+      value: 
+      objectReference: {fileID: 1705097304427154906}
     - target: {fileID: 3714841923111432866, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
