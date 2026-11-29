@@ -8,6 +8,12 @@ namespace BWD
         [SerializeField] private int health = 100;
         [SerializeField] private int maxHealth = 100;
 
+        public int HealthPoint
+        {
+            get => health;
+            set => SetHealth(value);
+        }
+        
         public event Action<int> EventTakeDamage;
         public event Action EventDie;
         
@@ -16,11 +22,6 @@ namespace BWD
         void Start()
         {
             SetHealth(health);    
-        }
-
-        public int GetHealth()
-        {
-            return health;
         }
 
         public void SetHealth(int newHealth)

@@ -16,7 +16,7 @@ namespace BWD
                 return fallback;
             }
             
-            return health.GetHealth();
+            return health.HealthPoint;
         }
 
         public static int GetHealth(this Component target, int fallback = 0)
@@ -37,7 +37,7 @@ namespace BWD
             if (health == null)
                 return;
             
-            health.SetHealth(newHealth);
+            health.HealthPoint = newHealth;
         }
 
         public static void SetHealth(this Component target, int newHealth)
