@@ -2,7 +2,6 @@ namespace BWD
 {
     public interface ITeamMember
     {
-        public Team GetTeam();
-        public void SetTeam(Team newTeam);
+        public Team Team { get; set; }
     }
 }

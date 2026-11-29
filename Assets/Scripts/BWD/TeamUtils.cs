@@ -17,7 +17,7 @@ namespace BWD
                 return fallback;
             }
 
-            return aTeamMember.GetTeam() == bTeamMember.GetTeam();
+            return aTeamMember.Team == bTeamMember.Team;
         }
 
         public static GameObject GetTeamMemberGameObject(this GameObject target)
