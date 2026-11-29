@@ -19,5 +19,22 @@ namespace BWD
 
             return aTeamMember.GetTeam() == bTeamMember.GetTeam();
         }
+
+        public static GameObject GetTeamMemberGameObject(this GameObject target)
+        {
+            if (target == null)
+                return null;
+            
+            Component teamMemberComponent = target.GetComponentInParent<ITeamMember>() as Component;
+            return teamMemberComponent == null ? null : teamMemberComponent.gameObject;
+        }
+
+        public static GameObject GetTeamMemberGameObject(this Component target)
+        {
+            if (target == null)
+                return null;
+            
+            return GetTeamMemberGameObject(target.gameObject);
+        }
     }
 }
