@@ -25,7 +25,6 @@ namespace BWD
         private const int SELECTION_INVALID = -1;
         
         private int selectedBuildSlot = SELECTION_INVALID;
-        private bool wantsToBuild = false;
         private Buildable currentSelectedBuildable;
         private Vector2 cursorWorldPosition;
         

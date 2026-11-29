@@ -73,6 +73,7 @@ namespace BWD
                     {
                         BuildableState.Adjustable => adjustableColor,
                         BuildableState.Built => spriteColorSetting.DefaultColor,
+                        _ => Color.clear
                     };
                 }
             }
