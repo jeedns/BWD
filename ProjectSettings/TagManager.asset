@@ -13,9 +13,9 @@ TagManager:
   - UI
   - Trigger
   - BuildObstruction
-  - 
-  - 
-  - 
+  - HurtDetection
+  - HitDetection
+  - Character
   - 
   - 
   - 
