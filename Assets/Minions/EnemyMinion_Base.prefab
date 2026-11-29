@@ -50,7 +50,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9001045394725647264, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
       propertyPath: m_Name
-      value: Minion_Base
+      value: EnemyMinion_Base
+      objectReference: {fileID: 0}
+    - target: {fileID: 9001045394725647264, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
