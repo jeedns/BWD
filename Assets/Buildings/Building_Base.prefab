@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7445615592732702301}
   - component: {fileID: 8550230624381192828}
   m_Layer: 7
-  m_Name: BuildObstruction
+  m_Name: BuildingObstruction
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a30d82355ee44ce3946b27f2c1de580a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildable: {fileID: 5558743714050052697}
+  building: {fileID: 0}
   spriteColorSettings:
   - VisualRenderer: {fileID: 0}
     DefaultColor: {r: 1, g: 1, b: 1, a: 1}
@@ -206,7 +206,7 @@ GameObject:
   - component: {fileID: 5558743714050052697}
   - component: {fileID: 3862468250398059625}
   m_Layer: 0
-  m_Name: Buildable_Base
+  m_Name: Building_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   displayName: 
   displaySprite: {fileID: 0}
   description: 
-  buildObstruction: {fileID: 7445615592732702301}
+  buildingObstruction: {fileID: 7445615592732702301}
 --- !u!114 &3862468250398059625
 MonoBehaviour:
   m_ObjectHideFlags: 0

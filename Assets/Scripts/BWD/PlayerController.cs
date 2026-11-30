@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using BWD.Buildings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,15 +18,15 @@ namespace BWD
         }
 
         [SerializeField] private InputSettings inputSettings;
-        [SerializeField] private List<Buildable> buildablePrefabs;
+        [SerializeField] private List<Building> buildablePrefabs;
 
         public event Action EventSelectBuildableSlot;
-        public Buildable[] BuildablePrefabs => buildablePrefabs.ToArray();
+        public Building[] BuildablePrefabs => buildablePrefabs.ToArray();
         
         private const int SELECTION_INVALID = -1;
         
         private int selectedBuildSlot = SELECTION_INVALID;
-        private Buildable currentSelectedBuildable;
+        private Building currentSelectedBuilding;
         private Vector2 cursorWorldPosition;
         
         void Awake()
@@ -66,9 +67,9 @@ namespace BWD
 
         private void UpdateSelectedBuildPosition()
         {
-            if (currentSelectedBuildable != null)
+            if (currentSelectedBuilding != null)
             {
-                currentSelectedBuildable.transform.position = cursorWorldPosition;
+                currentSelectedBuilding.transform.position = cursorWorldPosition;
             }
         }
 
@@ -98,13 +99,13 @@ namespace BWD
 
         private void TryBuild()
         {
-            if (currentSelectedBuildable != null) 
+            if (currentSelectedBuilding != null) 
             {
                 Physics.SyncTransforms();
                 
-                if (currentSelectedBuildable.BuildOnCurrentPosition())
+                if (currentSelectedBuilding.BuildOnCurrentPosition())
                 {
-                    currentSelectedBuildable = null;
+                    currentSelectedBuilding = null;
                 }
             }
         }
@@ -114,8 +115,8 @@ namespace BWD
             if (newSlot > SELECTION_INVALID && newSlot < buildablePrefabs.Count)
             {
                 selectedBuildSlot = newSlot;
-                currentSelectedBuildable = Instantiate(buildablePrefabs[selectedBuildSlot], cursorWorldPosition, Quaternion.identity);
-                currentSelectedBuildable.EnterAdjustableMode();
+                currentSelectedBuilding = Instantiate(buildablePrefabs[selectedBuildSlot], cursorWorldPosition, Quaternion.identity);
+                currentSelectedBuilding.EnterAdjustableMode();
                 EventSelectBuildableSlot?.Invoke();
             }
         }

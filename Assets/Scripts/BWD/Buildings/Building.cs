@@ -1,38 +1,38 @@
 using System;
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Buildings
 {
-    public class Buildable : MonoBehaviour
+    public class Building : MonoBehaviour
     {
         [SerializeField] private string displayName;
         [SerializeField] private Sprite displaySprite;
         [SerializeField] private string description;
-        [SerializeField] private BuildObstruction buildObstruction;
+        [SerializeField] private BuildingObstruction buildingObstruction;
 
         public event Action EventStateChange;
 
         public string DisplayName => displayName;
         public Sprite DisplaySprite => displaySprite;
         public string Description => description;
-        public BuildObstruction  BuildObstruction => buildObstruction;
-        public BuildableState CurrentState => currentState;
+        public BuildingObstruction  BuildingObstruction => buildingObstruction;
+        public BuildingState CurrentState => currentState;
         
-        private BuildableState currentState = BuildableState.Built;
+        private BuildingState currentState = BuildingState.Built;
 
         void Start()
         {
             OnStateSet();
 #if UNITY_EDITOR
-            buildObstruction.gameObject.name = string.Format("{0}'s obstruction", displayName);
+            buildingObstruction.gameObject.name = string.Format("{0}'s obstruction", displayName);
 #endif
         }
 
         public void EnterAdjustableMode()
         {
-            if (currentState == BuildableState.Built)
+            if (currentState == BuildingState.Built)
             {
-                SetState(BuildableState.Adjustable);
+                SetState(BuildingState.Adjustable);
             }
         }
 
@@ -43,17 +43,17 @@ namespace BWD
 
         public bool Build(Vector2 position)
         {
-            if (currentState != BuildableState.Adjustable)
+            if (currentState != BuildingState.Adjustable)
                 return false;
 
-            if (buildObstruction.IsObstructed)
+            if (buildingObstruction.IsObstructed)
                 return false;
             
-            SetState(BuildableState.Built);
+            SetState(BuildingState.Built);
             return true;
         }
 
-        private void SetState(BuildableState newState)
+        private void SetState(BuildingState newState)
         {
             if (currentState != newState)
             {

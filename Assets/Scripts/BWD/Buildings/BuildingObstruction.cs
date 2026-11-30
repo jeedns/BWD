@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Buildings
 {
     [RequireComponent(typeof(Collider2D))]
-    public class BuildObstruction : MonoBehaviour
+    public class BuildingObstruction : MonoBehaviour
     {
         public event Action EventObstructed;
         public event Action EventFree;

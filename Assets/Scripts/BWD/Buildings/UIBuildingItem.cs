@@ -1,12 +1,10 @@
-using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.LightTransport;
 using UnityEngine.UI;
 
-namespace BWD
+namespace BWD.Buildings
 {
-    public class UIBuildableItem : MonoBehaviour
+    public class UIBuildingItem : MonoBehaviour
     {
         [SerializeField] private PlayerHUD playerHUD;
         [SerializeField] private Button button;
@@ -38,7 +36,7 @@ namespace BWD
 
         private void RefreshDisplay()
         {
-            Buildable[] buildablePrefabs = playerController.BuildablePrefabs;
+            Building[] buildablePrefabs = playerController.BuildablePrefabs;
             
             if (ownedSlot < buildablePrefabs.Length && buildablePrefabs[ownedSlot] != null)
             {

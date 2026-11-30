@@ -1,10 +1,9 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-namespace BWD
+namespace BWD.Buildings
 {
-    public class BuildableCosmetics : MonoBehaviour
+    public class BuildingCosmetics : MonoBehaviour
     {
         [Serializable]
         struct AudioSettings
@@ -22,16 +21,16 @@ namespace BWD
             public Color Obstructed;
         }
 
-        [SerializeField] private Buildable buildable;
+        [SerializeField] private Building building;
         [SerializeField] private SpriteColorSettings[] spriteColorSettings;
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private AudioSettings audioSettings;
 
         void Awake()
         {
-            buildable.EventStateChange += OnStateChanged;
-            buildable.BuildObstruction.EventObstructed += OnObstructed;
-            buildable.BuildObstruction.EventFree += OnFree;
+            building.EventStateChange += OnStateChanged;
+            building.BuildingObstruction.EventObstructed += OnObstructed;
+            building.BuildingObstruction.EventFree += OnFree;
         }
 
         void OnEnable()
@@ -41,9 +40,9 @@ namespace BWD
 
         void OnDestroy()
         {
-            buildable.EventStateChange -= OnStateChanged;
-            buildable.BuildObstruction.EventObstructed -= OnObstructed;
-            buildable.BuildObstruction.EventFree -= OnFree;
+            building.EventStateChange -= OnStateChanged;
+            building.BuildingObstruction.EventObstructed -= OnObstructed;
+            building.BuildingObstruction.EventFree -= OnFree;
         }
 
         private void OnStateChanged()
@@ -67,12 +66,12 @@ namespace BWD
             {
                 if (spriteColorSetting.VisualRenderer != null)
                 {
-                    Color adjustableColor = buildable.BuildObstruction.IsObstructed ? spriteColorSetting.Obstructed : spriteColorSetting.CanPlace;    
+                    Color adjustableColor = building.BuildingObstruction.IsObstructed ? spriteColorSetting.Obstructed : spriteColorSetting.CanPlace;    
                     
-                    spriteColorSetting.VisualRenderer.color = buildable.CurrentState switch
+                    spriteColorSetting.VisualRenderer.color = building.CurrentState switch
                     {
-                        BuildableState.Adjustable => adjustableColor,
-                        BuildableState.Built => spriteColorSetting.DefaultColor,
+                        BuildingState.Adjustable => adjustableColor,
+                        BuildingState.Built => spriteColorSetting.DefaultColor,
                         _ => Color.clear
                     };
                 }
