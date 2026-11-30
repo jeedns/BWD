@@ -1,13 +1,33 @@
+using System;
+using BWD.Buildings;
+using BWD.Health;
+using BWD.Targeting;
 using UnityEngine;
 
 namespace BWD
 {
     public class AutoCannon : MonoBehaviour
     {
+        [Serializable]
+        struct Cosmetics
+        {
+            public BulletTrace bulletTrace;
+
+            public void OnFire(Vector3 endPosition)
+            {
+                if (bulletTrace != null)
+                {
+                    bulletTrace.Play(endPosition);
+                }
+            }
+        }
+        
+        [SerializeField] private Building building;
         [SerializeField] private int damage = 5;
         [SerializeField] private GameObject targetsContainerObject;
         [SerializeField] private Transform aimingPivot;
         [SerializeField] private Timer fireIntervalTimer;
+        [SerializeField] private Cosmetics cosmetics;
         
         private TTargetsContainer targetsContainer;
 
@@ -16,11 +36,12 @@ namespace BWD
         void Awake()
         {
             targetsContainer = targetsContainerObject.GetComponent<TTargetsContainer>();
+            building.EventStateChange += OnBuildingStateChange;
         }
 
-        void Start()
+        void OnDestroy()
         {
-            StartFireIntervalTimer();
+            building.EventStateChange -= OnBuildingStateChange;
         }
 
         void Update()
@@ -47,17 +68,30 @@ namespace BWD
 
         private void Fire()
         {
-            if (Target != null)
+            if (Target != null && building.CurrentState == BuildingState.Built)
             {
                 Target.TakeDamage(damage);
+                cosmetics.OnFire(Target.transform.position);
             }
         }
 
         private void UpdateAimingPivot()
         {
-            if (Target != null)
+            if (Target != null && building.CurrentState == BuildingState.Built)
             {
                 aimingPivot.rotation = Quaternion.LookRotation(Vector3.forward, Target.transform.position - aimingPivot.transform.position);
+            }
+        }
+
+        private void OnBuildingStateChange()
+        {
+            if (building.CurrentState == BuildingState.Built)
+            {
+                StartFireIntervalTimer();
+            }
+            else
+            {
+                StopFireIntervalTimer();
             }
         }
     }

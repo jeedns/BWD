@@ -24,7 +24,10 @@ namespace BWD.Buildings
         {
             OnStateSet();
 #if UNITY_EDITOR
-            obstruction.gameObject.name = string.Format("{0}'s obstruction", displayName);
+            if (obstruction != null)
+            {
+                obstruction.gameObject.name = string.Format("{0}'s obstruction", displayName);
+            }
 #endif
         }
 
@@ -46,7 +49,7 @@ namespace BWD.Buildings
             if (currentState != BuildingState.Adjustable)
                 return false;
 
-            if (obstruction.IsObstructed)
+            if (obstruction != null && obstruction.IsObstructed)
                 return false;
             
             SetState(BuildingState.Built);

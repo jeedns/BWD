@@ -245,7 +245,7 @@ MonoBehaviour:
   displayName: 
   displaySprite: {fileID: 0}
   description: 
-  buildingObstruction: {fileID: 7445615592732702301}
+  obstruction: {fileID: 7445615592732702301}
 --- !u!114 &3862468250398059625
 MonoBehaviour:
   m_ObjectHideFlags: 0
