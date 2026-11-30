@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Health
 {
     public static class HealthUtils
     {

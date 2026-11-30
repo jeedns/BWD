@@ -1,6 +1,4 @@
-using UnityEngine;
-
-namespace BWD
+namespace BWD.Health
 {
     public interface IHealth
     {

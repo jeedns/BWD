@@ -1,4 +1,4 @@
-namespace BWD
+namespace BWD.Health
 {
     public interface IHealable
     {

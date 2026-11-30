@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Health
 {
     public class HealthOwner : MonoBehaviour, IHealth, IDamageable, IHealable
     {
