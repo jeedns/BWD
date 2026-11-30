@@ -1,9 +1,7 @@
-using System;
-using System.Collections.Generic;
 using BWD.Teams;
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Targeting
 {
     [RequireComponent(typeof(CircleCollider2D))]
     public class RadiusTargetDetection : TTargetsContainer

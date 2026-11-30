@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Targeting
 {
     public abstract class TTargetsContainer : MonoBehaviour
     {
