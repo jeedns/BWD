@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Teams
 {
     public class TeamOwner : MonoBehaviour, ITeamMember
     {

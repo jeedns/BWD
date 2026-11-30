@@ -1,4 +1,4 @@
-namespace BWD
+namespace BWD.Teams
 {
     public enum Team
     {

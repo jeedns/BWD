@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BWD
+namespace BWD.Teams
 {
     public static class TeamUtils
     {
