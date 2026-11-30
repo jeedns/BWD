@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace BWD.Buildings
 {
-    public class BuildingCosmetics : MonoBehaviour
+    public class Cosmetics : MonoBehaviour
     {
         [Serializable]
         struct AudioSettings
@@ -29,8 +29,8 @@ namespace BWD.Buildings
         void Awake()
         {
             building.EventStateChange += OnStateChanged;
-            building.BuildingObstruction.EventObstructed += OnObstructed;
-            building.BuildingObstruction.EventFree += OnFree;
+            building.Obstruction.EventObstructed += OnObstructed;
+            building.Obstruction.EventFree += OnFree;
         }
 
         void OnEnable()
@@ -41,8 +41,8 @@ namespace BWD.Buildings
         void OnDestroy()
         {
             building.EventStateChange -= OnStateChanged;
-            building.BuildingObstruction.EventObstructed -= OnObstructed;
-            building.BuildingObstruction.EventFree -= OnFree;
+            building.Obstruction.EventObstructed -= OnObstructed;
+            building.Obstruction.EventFree -= OnFree;
         }
 
         private void OnStateChanged()
@@ -66,7 +66,7 @@ namespace BWD.Buildings
             {
                 if (spriteColorSetting.VisualRenderer != null)
                 {
-                    Color adjustableColor = building.BuildingObstruction.IsObstructed ? spriteColorSetting.Obstructed : spriteColorSetting.CanPlace;    
+                    Color adjustableColor = building.Obstruction.IsObstructed ? spriteColorSetting.Obstructed : spriteColorSetting.CanPlace;    
                     
                     spriteColorSetting.VisualRenderer.color = building.CurrentState switch
                     {

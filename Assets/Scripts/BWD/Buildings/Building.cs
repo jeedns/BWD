@@ -8,14 +8,14 @@ namespace BWD.Buildings
         [SerializeField] private string displayName;
         [SerializeField] private Sprite displaySprite;
         [SerializeField] private string description;
-        [SerializeField] private BuildingObstruction buildingObstruction;
+        [SerializeField] private Obstruction obstruction;
 
         public event Action EventStateChange;
 
         public string DisplayName => displayName;
         public Sprite DisplaySprite => displaySprite;
         public string Description => description;
-        public BuildingObstruction  BuildingObstruction => buildingObstruction;
+        public Obstruction  Obstruction => obstruction;
         public BuildingState CurrentState => currentState;
         
         private BuildingState currentState = BuildingState.Built;
@@ -24,7 +24,7 @@ namespace BWD.Buildings
         {
             OnStateSet();
 #if UNITY_EDITOR
-            buildingObstruction.gameObject.name = string.Format("{0}'s obstruction", displayName);
+            obstruction.gameObject.name = string.Format("{0}'s obstruction", displayName);
 #endif
         }
 
@@ -46,7 +46,7 @@ namespace BWD.Buildings
             if (currentState != BuildingState.Adjustable)
                 return false;
 
-            if (buildingObstruction.IsObstructed)
+            if (obstruction.IsObstructed)
                 return false;
             
             SetState(BuildingState.Built);

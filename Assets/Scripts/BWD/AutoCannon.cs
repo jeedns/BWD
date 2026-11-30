@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BWD
 {
-    public class Cannon : MonoBehaviour
+    public class AutoCannon : MonoBehaviour
     {
         [SerializeField] private int damage = 5;
         [SerializeField] private GameObject targetsContainerObject;

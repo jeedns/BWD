@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BWD.Buildings
 {
     [RequireComponent(typeof(Collider2D))]
-    public class BuildingObstruction : MonoBehaviour
+    public class Obstruction : MonoBehaviour
     {
         public event Action EventObstructed;
         public event Action EventFree;
