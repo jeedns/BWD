@@ -113,7 +113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: damage
-      value: 10
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: building
@@ -121,7 +121,7 @@ PrefabInstance:
       objectReference: {fileID: 6139750353963908281}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: fireIntervalTimer.duration
-      value: 1.2
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7398822061246402491, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: m_LocalPosition.x
@@ -300,7 +300,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6608960879972226113, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_Radius
-      value: 1.25
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6608960879972226113, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits

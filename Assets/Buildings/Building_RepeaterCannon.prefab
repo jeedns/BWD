@@ -107,10 +107,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f50dbab825b723644b79c5abb731b9e7, type: 3}
+    - target: {fileID: 3780763289090505182, guid: a3938e9db96c5f348883400291475792, type: 3}
+      propertyPath: m_Radius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: building
       value: 
       objectReference: {fileID: 6139750353963908281}
+    - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
+      propertyPath: fireIntervalTimer.duration
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 7398822061246402491, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -288,7 +296,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6608960879972226113, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_Radius
-      value: 2
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 6608960879972226113, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
