@@ -4,7 +4,7 @@ namespace BWD.Health
 {
     public static class HealthUtils
     {
-        public static int GetHealth(this GameObject target, int fallback = 0)
+        public static int GetHealthPoint(this GameObject target, int fallback = 0)
         {
             if (target == null) 
                 return fallback;
@@ -19,12 +19,12 @@ namespace BWD.Health
             return health.HealthPoint;
         }
 
-        public static int GetHealth(this Component target, int fallback = 0)
+        public static int GetHealthPoint(this Component target, int fallback = 0)
         {
             if (target == null)
                 return fallback;
 
-            return GetHealth(target.gameObject, fallback);
+            return GetHealthPoint(target.gameObject, fallback);
         }
 
         public static void SetHealth(this GameObject target, int newHealth)
