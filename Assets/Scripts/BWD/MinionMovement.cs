@@ -1,4 +1,5 @@
 using System;
+using BWD.Health;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -8,6 +9,7 @@ namespace BWD
     [RequireComponent(typeof(Rigidbody2D))]
     public class MinionMovement : MonoBehaviour
     {
+        [SerializeField] private HealthOwner healthOwner;
         [SerializeField] private MinionDirection direction;
         [SerializeField] private float rotationSpeed;
         [SerializeField, Min(0)] private float moveSpeed = 1;
@@ -27,7 +29,20 @@ namespace BWD
         
         private void Awake()
         {
+            if (healthOwner != null)
+            {
+                healthOwner.EventDie += OnDie;
+            }
+            
             rigidbody2D = GetComponent<Rigidbody2D>();
+        }
+
+        void OnDestroy()
+        {
+            if (healthOwner != null)
+            {
+                healthOwner.EventDie -= OnDie;
+            }
         }
 
         void Start()
@@ -74,6 +89,11 @@ namespace BWD
         private void OnMoveCycleFinished()
         {
             EventMoveCycleFinished?.Invoke();
+        }
+
+        private void OnDie()
+        {
+            Destroy(this);
         }
     }
 }

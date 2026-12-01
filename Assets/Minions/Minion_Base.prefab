@@ -368,8 +368,8 @@ GameObject:
   - component: {fileID: 6008502447808741467}
   - component: {fileID: 8938375809435187775}
   - component: {fileID: 9064799612656433722}
-  - component: {fileID: 2898032603337857609}
   - component: {fileID: 4988202489462257867}
+  - component: {fileID: 2898032603337857609}
   - component: {fileID: 3279493229240392165}
   m_Layer: 0
   m_Name: Minion_Base
@@ -442,6 +442,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 15
   maxHealth: 15
+--- !u!114 &4988202489462257867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9001045394725647264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af2f8ebaa0a7409ab5d806fd82bcbffe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthOwner: {fileID: 9064799612656433722}
+  direction: 0
+  rotationSpeed: 500
+  moveSpeed: 2
 --- !u!50 &2898032603337857609
 Rigidbody2D:
   serializedVersion: 5
@@ -469,21 +485,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &4988202489462257867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9001045394725647264}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af2f8ebaa0a7409ab5d806fd82bcbffe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  direction: 0
-  rotationSpeed: 500
-  moveSpeed: 2
 --- !u!58 &3279493229240392165
 CircleCollider2D:
   m_ObjectHideFlags: 0
