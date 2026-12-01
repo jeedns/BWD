@@ -13,6 +13,8 @@ namespace BWD.Health
             get => health;
             set => SetHealth(value);
         }
+
+        public int MaxHealth => maxHealth;
         
         public event Action<int> EventTakeDamage;
         public event Action EventDie;

@@ -8,6 +8,8 @@ namespace BWD
     {
         [SerializeField] private HealthOwner healthOwner;
 
+        public HealthOwner HealthOwner => healthOwner;
+        
         void Awake()
         {
             healthOwner.EventDie += OnDie;
