@@ -56,9 +56,9 @@ namespace BWD
             }
         }
         
-        void Awake()
+        protected override void Awake()
         {
-            instance = this;
+            base.Awake();
             towerDefenseGameState.EventPhaseChange += OnPhaseChanged;
         }
 
