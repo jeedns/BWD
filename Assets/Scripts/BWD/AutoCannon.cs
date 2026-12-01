@@ -31,7 +31,7 @@ namespace BWD
         
         private TTargetsContainer targetsContainer;
 
-        private GameObject Target => targetsContainer.PrimaryTarget;
+        private GameObject Target => targetsContainer.PrimaryTarget.GameObject;
         
         void Awake()
         {

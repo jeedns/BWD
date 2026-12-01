@@ -1,3 +1,5 @@
+using System.Linq;
+using BWD.Health;
 using BWD.Teams;
 using UnityEngine;
 
@@ -32,23 +34,23 @@ namespace BWD.Targeting
 
         private void EvaluatePrimaryTarget()
         {
-            GameObject closestCandidate = null;
+            Target closestCandidate = new Target();
             float closestDistance = -1;
             
             for (int i = targetCandidates.Count - 1; i >= 0; i--)
             {
-                GameObject candidate = targetCandidates[i];
+                Target candidate = targetCandidates[i];
 
-                if (candidate == null)
+                if (candidate.GameObject == null || candidate.IsDead)
                 {
                     targetCandidates.RemoveAt(i);
                     OnCandidatesChange();
                     continue;
                 }
 
-                float candidateDistance = Vector3.Distance(candidate.transform.position, transform.position);
+                float candidateDistance = Vector3.Distance(candidate.GameObject.transform.position, transform.position);
                 
-                if (closestCandidate == null || candidateDistance < closestDistance)
+                if (closestCandidate.GameObject == null || candidateDistance < closestDistance)
                 {
                     closestCandidate = candidate;
                     closestDistance = candidateDistance;
@@ -65,17 +67,26 @@ namespace BWD.Targeting
             {
                 GameObject teamMemberGameObject = other.GetTeamMemberGameObject();
 
-                if (targetCandidates.Contains(teamMemberGameObject))
+                if (targetCandidates.Exists(candidate => candidate.GameObject == teamMemberGameObject))
                     return;
-                
-                targetCandidates.Add(teamMemberGameObject);
+
+                Target candidate;
+                candidate.GameObject = teamMemberGameObject;
+                candidate.Health = teamMemberGameObject.GetComponent<IHealth>();
+
+                targetCandidates.Add(candidate);
                 OnCandidatesChange();
             }
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            targetCandidates.Remove(other.gameObject);
+            int candidateIndex = targetCandidates.FindIndex(candidate => candidate.GameObject == other.gameObject);
+            
+            if (candidateIndex < 0)
+                return;
+
+            targetCandidates.RemoveAt(candidateIndex);
             OnCandidatesChange();
         }
     }
