@@ -18,7 +18,7 @@ namespace BWD
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.gameObject == PlayerBase.Instance.gameObject)
+            if (other.gameObject == PlayerController.Instance.gameObject)
             {
                 isInPlayerBase = true;
             }
@@ -26,7 +26,7 @@ namespace BWD
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            if (other.gameObject == PlayerBase.Instance.gameObject)
+            if (other.gameObject == PlayerController.Instance.PlayerBase.gameObject)
             {
                 isInPlayerBase = false;
             }
@@ -36,7 +36,7 @@ namespace BWD
         {
             if (isInPlayerBase)
             {
-                PlayerBase.Instance.TakeDamage(damageAmount);
+                PlayerController.Instance.PlayerBase.TakeDamage(damageAmount);
             }
         }
     }

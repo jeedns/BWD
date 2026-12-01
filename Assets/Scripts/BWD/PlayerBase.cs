@@ -1,16 +1,26 @@
 using System;
+using BWD.Health;
 using UnityEngine;
 
 namespace BWD
 {
     public class PlayerBase : MonoBehaviour
     {
-        private static PlayerBase instance;
-        public static PlayerBase Instance => instance;
+        [SerializeField] private HealthOwner healthOwner;
 
-        private void Awake()
+        void Awake()
         {
-            instance = this;
+            healthOwner.EventDie += OnDie;
+        }
+
+        void OnDestroy()
+        {
+            healthOwner.EventDie -= OnDie;
+        }
+
+        private void OnDie()
+        {
+            
         }
     }
 }

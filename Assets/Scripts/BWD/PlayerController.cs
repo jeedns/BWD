@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 
 namespace BWD
 {
-    public class PlayerController : MonoBehaviour
+    public class PlayerController : SingletonComponent<PlayerController>
     {
         [Serializable]
         struct InputSettings
@@ -19,9 +19,12 @@ namespace BWD
 
         [SerializeField] private InputSettings inputSettings;
         [SerializeField] private List<Building> buildablePrefabs;
-
-        public event Action EventSelectBuildableSlot;
+        [SerializeField] private PlayerBase playerBase;
+        
         public Building[] BuildablePrefabs => buildablePrefabs.ToArray();
+        public PlayerBase PlayerBase => playerBase;
+        
+        public event Action EventSelectBuildableSlot;
         
         private const int SELECTION_INVALID = -1;
         
@@ -29,12 +32,12 @@ namespace BWD
         private Building currentSelectedBuilding;
         private Vector2 cursorWorldPosition;
         
-        void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             inputSettings.Asset.Enable();
             inputSettings.BuildAction.action.Enable();
             inputSettings.PauseAction.action.Enable();
-            
             BindInputs();
         }
 
