@@ -11,10 +11,11 @@ namespace BWD
         [SerializeField] private int attackDamage;
         [SerializeField] private HealthOwner healthOwner;
         [SerializeField] private MinionMovement movement;
-        [SerializeField] private MinionAttackDetection attackDetection;
         [SerializeField] private bool killAfterMovementFinishes = true;
         [SerializeField] private float killDelay = 3;
 
+        public int AttackDamage => attackDamage;
+        
         private bool pendingKill = false;
         
         void Awake()
@@ -33,7 +34,6 @@ namespace BWD
         {
             if (killAfterMovementFinishes)
             {
-                attackDetection.Attack(attackDamage);
                 InstantKill();
             }
         }

@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 2286158834318614398}
   - component: {fileID: 6548521744613691721}
   - component: {fileID: 639836822094152510}
+  - component: {fileID: 904600444404439349}
   m_Layer: 6
   m_Name: PlayerBase
   m_TagString: Untagged
@@ -166,6 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bd80e59f680400198510e8a3f0713e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthOwner: {fileID: 0}
 --- !u!114 &6548521744613691721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226,3 +228,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 4, y: 2}
   m_EdgeRadius: 0
+--- !u!114 &904600444404439349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634084482446382372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3292b30577141a08c1f3c5cbea475fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team: 0

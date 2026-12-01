@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 6007784668020910701}
   - component: {fileID: 7487085931393411532}
   - component: {fileID: 6014226379520615622}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: MinionAttackDetection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -168,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4efe1e9e9cb4e4ab9dd3698d4aa83b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  minion: {fileID: 6008502447808741467}
 --- !u!1 &6572807417588658936
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,7 +413,6 @@ MonoBehaviour:
   attackDamage: 5
   healthOwner: {fileID: 9064799612656433722}
   movement: {fileID: 4988202489462257867}
-  attackDetection: {fileID: 6014226379520615622}
   killAfterMovementFinishes: 1
   killDelay: 3
 --- !u!114 &8938375809435187775

@@ -1,5 +1,6 @@
 using System;
 using BWD.Health;
+using BWD.Teams;
 using UnityEngine;
 
 namespace BWD
@@ -7,8 +8,9 @@ namespace BWD
     [RequireComponent(typeof(Collider2D))]
     public class MinionAttackDetection : MonoBehaviour
     {
+        [SerializeField] private Minion minion; 
+        
         private Collider2D attackCollider;
-        private bool isInPlayerBase = false;
         
         void Awake()
         {
@@ -18,25 +20,9 @@ namespace BWD
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.gameObject == PlayerController.Instance.gameObject)
+            if (!other.gameObject.IsTeammate(minion.gameObject))
             {
-                isInPlayerBase = true;
-            }
-        }
-
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            if (other.gameObject == PlayerController.Instance.PlayerBase.gameObject)
-            {
-                isInPlayerBase = false;
-            }
-        }
-
-        public void Attack(int damageAmount)
-        {
-            if (isInPlayerBase)
-            {
-                PlayerController.Instance.PlayerBase.TakeDamage(damageAmount);
+                other.gameObject.TakeDamage(minion.AttackDamage);
             }
         }
     }
