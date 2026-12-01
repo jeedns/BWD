@@ -23,6 +23,8 @@ namespace BWD
         
         public void RunBatch()
         {
+            index = 0;
+            
             if (initialTimer.Duration == 0)
             {
                 OnInitialTimerFinished();
@@ -64,6 +66,10 @@ namespace BWD
             {
                 index++;
                 StartIntervalTimer();
+            }
+            else
+            {
+                index = 0;
             }
         }
     }

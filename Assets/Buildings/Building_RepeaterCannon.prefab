@@ -103,6 +103,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3384959248465804158, guid: a3938e9db96c5f348883400291475792, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: f50dbab825b723644b79c5abb731b9e7, type: 3}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: building
       value: 
@@ -277,14 +281,14 @@ PrefabInstance:
     - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: displaySprite
       value: 
-      objectReference: {fileID: 21300000, guid: d4d3082b98e7f184abf911dec7e6a3d5, type: 3}
+      objectReference: {fileID: 21300000, guid: f50dbab825b723644b79c5abb731b9e7, type: 3}
     - target: {fileID: 5865409387505503375, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_Name
       value: Building_RepeaterCannon
       objectReference: {fileID: 0}
     - target: {fileID: 6608960879972226113, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_Radius
-      value: 1.25
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6608960879972226113, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
