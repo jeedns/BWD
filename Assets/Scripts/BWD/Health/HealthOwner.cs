@@ -16,6 +16,7 @@ namespace BWD.Health
         
         public event Action<int> EventTakeDamage;
         public event Action EventDie;
+        public event Action EventHealthChange;
         
         private bool isDead = false;
 
@@ -28,6 +29,7 @@ namespace BWD.Health
         {
             health = Mathf.Clamp(newHealth, 0, maxHealth);
             HealthKill();
+            EventHealthChange?.Invoke();
         }
 
         public void TakeDamage(int damage)
