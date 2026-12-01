@@ -12,7 +12,7 @@ namespace BWD
         [SerializeField] private int wavePointIncrement;
         [SerializeField] private Transform spawnPoint;
         
-        private int currentEnemiesCount;
+        private int recordedWaveEnemies;
         private int wavePoint;
         private WaveBatch[] waveBatches;
         
@@ -30,20 +30,30 @@ namespace BWD
             SpawnWaveEnemy(prefab, spawnPoint.position, spawnPoint.rotation);
         }
 
-        public void RecordSpawnedEnemy(WaveEnemyTracker tracker)
+        public void RecordWaveEnemy(WaveEnemyTracker tracker)
         {
             if (tracker == null)
                 return;
             
-            currentEnemiesCount++;
+            recordedWaveEnemies++;
         }
 
-        public void RemoveSpawnedEnemy(WaveEnemyTracker tracker)
+        public void RemoveWaveEnemy(WaveEnemyTracker tracker)
         {
             if (tracker == null)
                 return;
 
-            currentEnemiesCount--;
+            if (recordedWaveEnemies == 0)
+            {
+                Debug.Log("Removing wave enemy while recorded enemies is 0");
+            }
+            
+            recordedWaveEnemies = Mathf.Max(0, recordedWaveEnemies - 1);
+
+            if (recordedWaveEnemies == 0)
+            {
+                StopWave();
+            }
         }
         
         void Awake()

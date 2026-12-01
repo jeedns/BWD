@@ -7,12 +7,12 @@ namespace BWD
     {
         void Awake()
         {
-            WaveHandler.Instance.RecordSpawnedEnemy(this);
+            WaveHandler.Instance.RecordWaveEnemy(this);
         }
 
         void OnDestroy()
         {
-            WaveHandler.Instance.RemoveSpawnedEnemy(this);
+            WaveHandler.Instance.RemoveWaveEnemy(this);
         }
     }
 }
