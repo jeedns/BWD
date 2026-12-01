@@ -40,11 +40,15 @@ namespace BWD
             inputSettings.BuildAction.action.Enable();
             inputSettings.PauseAction.action.Enable();
             BindInputs();
+
+            TowerDefenseGameState.EventPhaseChange += OnTowerDefensePhaseChange;
         }
 
         private void OnDestroy()
         {
             UnBindInputs();
+            
+            TowerDefenseGameState.EventPhaseChange -= OnTowerDefensePhaseChange;
         }
 
         private void BindInputs()
@@ -109,14 +113,17 @@ namespace BWD
                 
                 if (selectedBuilding.BuildOnCurrentPosition())
                 {
-                    SelectBuildingSlot(SELECTION_INVALID);
+                    selectedBuilding = null;
+                    DeselectBuildingSlot();
                 }
             }
         }
 
         public void SelectBuildingSlot(int newSlot)
         {
-            if (newSlot != selectedBuildSlot && selectedBuildSlot < buildingPrefabs.Count)
+            if ((TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building || newSlot == SELECTION_INVALID) && 
+                newSlot != selectedBuildSlot && 
+                selectedBuildSlot < buildingPrefabs.Count)
             {
                 selectedBuildSlot = newSlot;
 
@@ -130,6 +137,11 @@ namespace BWD
                 }
                 else
                 {
+                    if (selectedBuilding != null)
+                    {
+                        Destroy(selectedBuilding.gameObject);
+                    }
+                    
                     selectedBuilding = null;
                 }
                 
@@ -140,6 +152,14 @@ namespace BWD
         public void DeselectBuildingSlot()
         {
             SelectBuildingSlot(SELECTION_INVALID);
+        }
+
+        private void OnTowerDefensePhaseChange()
+        {
+            if (TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Defending)
+            {
+                DeselectBuildingSlot();
+            }
         }
     }
 }

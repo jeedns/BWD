@@ -8,15 +8,10 @@ namespace BWD
         [SerializeField] private int currentWaveNum = 0;
         [SerializeField] private TowerDefensePhase phase;
 
-        public event Action EventPhaseChange;
+        public static event Action EventPhaseChange;
 
         public int CurrentWaveNum => currentWaveNum;
         public TowerDefensePhase Phase => phase;
-
-        void Start()
-        {
-            OnPhaseSet();    
-        }
 
         public void SetPhase(TowerDefensePhase newPhase)
         {

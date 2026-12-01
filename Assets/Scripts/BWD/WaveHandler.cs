@@ -59,12 +59,12 @@ namespace BWD
         protected override void Awake()
         {
             base.Awake();
-            towerDefenseGameState.EventPhaseChange += OnPhaseChanged;
+            TowerDefenseGameState.EventPhaseChange += OnPhaseChanged;
         }
 
         void OnDestroy()
         {
-            towerDefenseGameState.EventPhaseChange -= OnPhaseChanged;
+            TowerDefenseGameState.EventPhaseChange -= OnPhaseChanged;
         }
 
         void Update()
