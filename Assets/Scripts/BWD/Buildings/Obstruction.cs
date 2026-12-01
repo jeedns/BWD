@@ -6,9 +6,11 @@ namespace BWD.Buildings
     [RequireComponent(typeof(Collider2D))]
     public class Obstruction : MonoBehaviour
     {
+        public Collider2D ObstructionCollider => obstructionCollider;
         public event Action EventObstructed;
         public event Action EventFree;
 
+        
         private Collider2D obstructionCollider;
         private int colliderCount = 0;
         

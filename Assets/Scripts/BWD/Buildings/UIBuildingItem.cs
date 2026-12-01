@@ -19,13 +19,13 @@ namespace BWD.Buildings
         void Awake()
         {
             playerController = playerHUD.PlayerController;
-            playerController.EventSelectBuildableSlot += OnSelected;
+            PlayerController.EventSelectBuildingSlot += OnSelected;
             button.onClick.AddListener(OnButtonPressed);
         }
 
         void OnDestroy()
         {
-            playerController.EventSelectBuildableSlot -= OnSelected;
+            PlayerController.EventSelectBuildingSlot -= OnSelected;
             button.onClick.RemoveListener(OnButtonPressed);
         }
 
@@ -36,7 +36,7 @@ namespace BWD.Buildings
 
         private void RefreshDisplay()
         {
-            Building[] buildablePrefabs = playerController.BuildablePrefabs;
+            Building[] buildablePrefabs = playerController.BuildingPrefabs;
             
             if (ownedSlot < buildablePrefabs.Length && buildablePrefabs[ownedSlot] != null)
             {
@@ -54,7 +54,7 @@ namespace BWD.Buildings
 
         private void OnButtonPressed()
         {
-            playerController.SelectBuildableSlot(ownedSlot);
+            playerController.SelectBuildingSlot(ownedSlot);
         }
 
         private void OnSelected()

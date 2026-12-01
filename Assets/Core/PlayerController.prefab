@@ -82,7 +82,7 @@ MonoBehaviour:
     Asset: {fileID: -944628639613478452, guid: afb1423766156eb4886a777e795719da, type: 3}
     BuildAction: {fileID: 2669656987425318558, guid: afb1423766156eb4886a777e795719da, type: 3}
     PauseAction: {fileID: -8869709529064434553, guid: afb1423766156eb4886a777e795719da, type: 3}
-  buildablePrefabs:
+  buildingPrefabs:
   - {fileID: 6139750353963908281, guid: e2c594953ede74149bb23fb28aa1a763, type: 3}
   playerBase: {fileID: 1517771212641129588}
 --- !u!1001 &768468161718078218

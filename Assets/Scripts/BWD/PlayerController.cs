@@ -18,18 +18,19 @@ namespace BWD
         }
 
         [SerializeField] private InputSettings inputSettings;
-        [SerializeField] private List<Building> buildablePrefabs;
+        [SerializeField] private List<Building> buildingPrefabs;
         [SerializeField] private PlayerBase playerBase;
         
-        public Building[] BuildablePrefabs => buildablePrefabs.ToArray();
+        public Building[] BuildingPrefabs => buildingPrefabs.ToArray();
         public PlayerBase PlayerBase => playerBase;
+        public Building SelectedBuilding => selectedBuilding;
         
-        public event Action EventSelectBuildableSlot;
+        public static event Action EventSelectBuildingSlot;
         
         private const int SELECTION_INVALID = -1;
         
         private int selectedBuildSlot = SELECTION_INVALID;
-        private Building currentSelectedBuilding;
+        private Building selectedBuilding;
         private Vector2 cursorWorldPosition;
         
         protected override void Awake()
@@ -70,9 +71,9 @@ namespace BWD
 
         private void UpdateSelectedBuildPosition()
         {
-            if (currentSelectedBuilding != null)
+            if (selectedBuilding != null)
             {
-                currentSelectedBuilding.transform.position = cursorWorldPosition;
+                selectedBuilding.transform.position = cursorWorldPosition;
             }
         }
 
@@ -102,26 +103,43 @@ namespace BWD
 
         private void TryBuild()
         {
-            if (currentSelectedBuilding != null) 
+            if (selectedBuilding != null) 
             {
                 Physics.SyncTransforms();
                 
-                if (currentSelectedBuilding.BuildOnCurrentPosition())
+                if (selectedBuilding.BuildOnCurrentPosition())
                 {
-                    currentSelectedBuilding = null;
+                    SelectBuildingSlot(SELECTION_INVALID);
                 }
             }
         }
 
-        public void SelectBuildableSlot(int newSlot)
+        public void SelectBuildingSlot(int newSlot)
         {
-            if (newSlot > SELECTION_INVALID && newSlot < buildablePrefabs.Count)
+            if (newSlot != selectedBuildSlot && selectedBuildSlot < buildingPrefabs.Count)
             {
                 selectedBuildSlot = newSlot;
-                currentSelectedBuilding = Instantiate(buildablePrefabs[selectedBuildSlot], cursorWorldPosition, Quaternion.identity);
-                currentSelectedBuilding.EnterAdjustableMode();
-                EventSelectBuildableSlot?.Invoke();
+
+                if (selectedBuildSlot >= 0)
+                {
+                    selectedBuilding = Instantiate(
+                        buildingPrefabs[selectedBuildSlot], 
+                        cursorWorldPosition, 
+                        Quaternion.identity);
+                    selectedBuilding.EnterAdjustableMode();
+                }
+                else
+                {
+                    selectedBuilding = null;
+                }
+                
+                EventSelectBuildingSlot?.Invoke();
             }
+        }
+
+        public void DeselectBuildingSlot()
+        {
+            SelectBuildingSlot(SELECTION_INVALID);
         }
     }
 }

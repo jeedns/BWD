@@ -235,7 +235,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae147c78c14d4ae9a2af70218bf7b525, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  A: {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
 --- !u!4 &1838822812
 Transform:
   m_ObjectHideFlags: 0
@@ -413,6 +412,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5796095100768945114, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6419839720885990603, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: m_SortingLayer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6519017291268020141, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
