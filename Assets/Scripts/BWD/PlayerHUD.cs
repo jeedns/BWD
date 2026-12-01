@@ -6,30 +6,39 @@ namespace BWD
 {
     public class PlayerHUD : MonoBehaviour
     {
-        [SerializeField] private PlayerController playerController;
         [SerializeField] private GameObject inventoryUIRoot;
         [SerializeField] private HealthUI healthBar;
         
-        public PlayerController PlayerController => playerController;
-
         void Awake()
         {
+            PlayerController.EventSelectBuildingSlot += OnSelectBuildingSlot;
             TowerDefenseGameState.EventPhaseChange += OnPhaseChange;
         }
 
         void OnDestroy()
         {
+            PlayerController.EventSelectBuildingSlot -= OnSelectBuildingSlot;
             TowerDefenseGameState.EventPhaseChange -= OnPhaseChange;
+        }
+
+        private void OnSelectBuildingSlot()
+        {
+            RefreshInventoryUI();
         }
 
         void Start()
         {
-            healthBar.HealthOwner = playerController.PlayerBase.HealthOwner;
+            healthBar.HealthOwner = PlayerController.Instance.PlayerBase.HealthOwner;
         }
 
         private void OnPhaseChange()
         {
-            inventoryUIRoot.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building);
+        }
+
+        private void RefreshInventoryUI()
+        {
+            inventoryUIRoot.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building && 
+                                      PlayerController.Instance.SelectedBuilding == null);
         }
     }
 }

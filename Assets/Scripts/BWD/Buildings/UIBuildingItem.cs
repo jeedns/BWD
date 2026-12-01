@@ -6,7 +6,6 @@ namespace BWD.Buildings
 {
     public class UIBuildingItem : MonoBehaviour
     {
-        [SerializeField] private PlayerHUD playerHUD;
         [SerializeField] private Button button;
         [SerializeField] private int ownedSlot;
 
@@ -14,11 +13,8 @@ namespace BWD.Buildings
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private Image iconImage;
 
-        private PlayerController playerController;
-        
         void Awake()
         {
-            playerController = playerHUD.PlayerController;
             PlayerController.EventSelectBuildingSlot += OnSelected;
             button.onClick.AddListener(OnButtonPressed);
         }
@@ -36,7 +32,7 @@ namespace BWD.Buildings
 
         private void RefreshDisplay()
         {
-            Building[] buildablePrefabs = playerController.BuildingPrefabs;
+            Building[] buildablePrefabs = PlayerController.Instance.BuildingPrefabs;
             
             if (ownedSlot < buildablePrefabs.Length && buildablePrefabs[ownedSlot] != null)
             {
@@ -54,12 +50,11 @@ namespace BWD.Buildings
 
         private void OnButtonPressed()
         {
-            playerController.SelectBuildingSlot(ownedSlot);
+            PlayerController.Instance.SelectBuildingSlot(ownedSlot);
         }
 
         private void OnSelected()
         {
-            
         }
     }
 }
