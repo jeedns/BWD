@@ -33,6 +33,7 @@ namespace BWD
 
         private void OnPhaseChange()
         {
+            RefreshInventoryUI();
         }
 
         private void RefreshInventoryUI()
