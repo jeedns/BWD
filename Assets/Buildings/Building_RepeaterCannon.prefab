@@ -87,88 +87,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &5058307556699160760
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7134514945709763239}
-  - component: {fileID: 2657315558218044879}
-  - component: {fileID: 4277892980933992222}
-  m_Layer: 6
-  m_Name: RadiusTargetDetection
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7134514945709763239
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5058307556699160760}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3142840266242808898}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &2657315558218044879
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5058307556699160760}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 1280
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 503
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 8
---- !u!114 &4277892980933992222
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5058307556699160760}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d10585caf3e4e5693a4f65f97a1f12c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  evaluateTargetsInterval: 0.1
 --- !u!1001 &1195519084027390993
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -181,14 +99,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cannon
       objectReference: {fileID: 0}
+    - target: {fileID: 3281537921048115562, guid: a3938e9db96c5f348883400291475792, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: building
       value: 
       objectReference: {fileID: 6139750353963908281}
-    - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
-      propertyPath: targetsContainerObject
-      value: 
-      objectReference: {fileID: 5058307556699160760}
     - target: {fileID: 7398822061246402491, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -443,9 +361,6 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 3714841923111432866, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7134514945709763239}
     - targetCorrespondingSourceObject: {fileID: 3714841923111432866, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8519318677173920682}
