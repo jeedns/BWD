@@ -77,7 +77,17 @@ namespace BWD
             }
         }
 
+        void Start()
+        {
+            RefreshWave();    
+        }
+
         private void OnPhaseChanged()
+        {
+            RefreshWave();
+        }
+
+        private void RefreshWave()
         {
             if (towerDefenseGameState.Phase == TowerDefensePhase.Defending)
             {
