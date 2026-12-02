@@ -1,4 +1,3 @@
-using System.Linq;
 using BWD.Health;
 using BWD.Teams;
 using UnityEngine;
@@ -11,6 +10,8 @@ namespace BWD.Targeting
         [SerializeField, Min(0)] private float evaluateTargetsInterval = 0.1f;
 
         private CircleCollider2D circleCollider2D;
+
+        public float Radius => circleCollider2D.radius;
 
         void Awake()
         {
