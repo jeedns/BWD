@@ -37,6 +37,7 @@ namespace BWD
         void Start()
         {
             healthBar.HealthOwner = PlayerController.Instance.PlayerBase.HealthOwner;
+            RefreshInventoryUI();
             gameplayUIRoot.SetActive(true);
         }
 
