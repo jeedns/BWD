@@ -337,7 +337,7 @@ GameObject:
   - component: {fileID: 590434695935325861}
   - component: {fileID: 4151550227167449083}
   m_Layer: 0
-  m_Name: UI_BuildableItem_0
+  m_Name: UI_BuildingItem_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

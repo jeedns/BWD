@@ -696,7 +696,7 @@ GameObject:
   - component: {fileID: 5386622335026608563}
   - component: {fileID: 503655762290821295}
   m_Layer: 0
-  m_Name: PlayerHUD
+  m_Name: UI_PlayerHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2649,7 +2649,7 @@ PrefabInstance:
       objectReference: {fileID: 503655762290821295}
     - target: {fileID: 4914064351095710018, guid: b89fd2db4798e3f4b8d340e16665b52b, type: 3}
       propertyPath: m_Name
-      value: UI_BuildableItem_0
+      value: UI_BuildingItem_1
       objectReference: {fileID: 0}
     - target: {fileID: 4914064351095710018, guid: b89fd2db4798e3f4b8d340e16665b52b, type: 3}
       propertyPath: m_IsActive
@@ -2759,7 +2759,7 @@ PrefabInstance:
       objectReference: {fileID: 503655762290821295}
     - target: {fileID: 4914064351095710018, guid: b89fd2db4798e3f4b8d340e16665b52b, type: 3}
       propertyPath: m_Name
-      value: UI_BuildableItem_1
+      value: UI_BuildingItem_0
       objectReference: {fileID: 0}
     - target: {fileID: 4914064351095710018, guid: b89fd2db4798e3f4b8d340e16665b52b, type: 3}
       propertyPath: m_IsActive
