@@ -109,7 +109,7 @@ namespace BWD
                     currentInspectableUI = Instantiate(currentInspectable.UIPrefab, inspectableUIParent);
                 }
                 
-                EventInspect?.Invoke();
+            EventInspect?.Invoke();
             }
         }
         

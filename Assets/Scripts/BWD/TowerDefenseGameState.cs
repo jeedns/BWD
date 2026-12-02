@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BWD
 {
@@ -8,30 +9,56 @@ namespace BWD
         [SerializeField] private int currentWaveNum = 0;
         [SerializeField] private TowerDefensePhase phase;
         [SerializeField] private int winningWave = 5;
+        [SerializeField, Min(0)] private int moneyReward;
         
         public static event Action EventPhaseChange;
+        public static event Action<bool> EventGameFinished;
 
         public int CurrentWaveNum => currentWaveNum;
         public int WinningWave => winningWave;
         public TowerDefensePhase Phase => phase;
-
+        
+        private bool gameEnded = false;
+        
         public void SetPhase(TowerDefensePhase newPhase)
         {
-            if (newPhase != phase)
+            if (newPhase != phase && !gameEnded)
             {
                 phase = newPhase;
                 OnPhaseSet();
             }
         }
-
+        
         private void OnPhaseSet()
         {
             if (phase == TowerDefensePhase.Building)
             {
-                currentWaveNum++;
+                DefendFinished();
             }
             
             EventPhaseChange?.Invoke();
+        }
+
+        private void DefendFinished()
+        {
+            currentWaveNum = Mathf.Min(currentWaveNum + 1, winningWave);
+            PlayerController.instance.Money += moneyReward;
+
+            if (currentWaveNum == winningWave)
+            {
+                FinishGame(true);
+            }
+        }
+
+        public void FinishGame(bool won)
+        {
+            gameEnded = true;
+            EventGameFinished?.Invoke(won);
+        }
+
+        public void RestartGame()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
     }
 }

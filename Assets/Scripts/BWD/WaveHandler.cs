@@ -9,7 +9,6 @@ namespace BWD
     {
         [SerializeField] private WaveSpawn[] sortedWaveSpawnData;
         [SerializeField] private TowerDefenseGameState towerDefenseGameState;
-        [SerializeField] private int wavePointIncrement;
         [SerializeField] private Transform spawnPoint;
         
         private int recordedWaveEnemies;

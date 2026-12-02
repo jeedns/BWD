@@ -22,7 +22,7 @@ namespace BWD
 
         private void OnDie()
         {
-            
+            TowerDefenseGameState.Instance.FinishGame(false);
         }
     }
 }
