@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using BWD.Buildings;
+using BWD.Valuables;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,10 +29,22 @@ namespace BWD
         public PlayerBase PlayerBase => playerBase;
         public Building BuildingToPlace => buildingToPlace;
         public PlayerInspectable CurrentInspectable => currentInspectable;
-        public int Money => money;
-        
+        public int Money
+        {
+            get => money;
+            set
+            {
+                if (money != value)
+                {
+                    money = value;
+                    EventMoneyChange?.Invoke();
+                }
+            }
+        }
+
         public static event Action EventSelectBuildingSlot;
         public static event Action EventInspect;
+        public static event Action EventMoneyChange;
         
         private const int SLOT_INVALID = -1;
         
@@ -40,40 +53,43 @@ namespace BWD
         private Vector2 cursorWorldPosition;
         private PlayerInspectable currentInspectable;
         private GameObject currentInspectableUI;
-               
+        private IValuable buildingToPlaceValue;
+
+        public bool CanAffordValuable(GameObject target)
+        {
+            IValuable valuable = target.GetComponent<IValuable>();
+            return valuable == null || valuable.BuyPrice <= money;
+        }
+        
         public void SelectBuildingSlot(int newSlot)
         {
-            if ((TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building || newSlot == SLOT_INVALID) && 
-                newSlot != selectedBuildSlot && 
-                selectedBuildSlot < buildingPrefabs.Count)
+            if (TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building && 
+                newSlot != selectedBuildSlot &&
+                newSlot >= 0 &&
+                newSlot < buildingPrefabs.Count &&
+                CanAffordValuable(buildingPrefabs[newSlot].gameObject))
             {
                 selectedBuildSlot = newSlot;
-
-                if (selectedBuildSlot >= 0)
-                {
-                    buildingToPlace = Instantiate(
-                        buildingPrefabs[selectedBuildSlot], 
-                        cursorWorldPosition, 
-                        Quaternion.identity);
-                    buildingToPlace.EnterAdjustableMode();
-                }
-                else
-                {
-                    if (buildingToPlace != null)
-                    {
-                        Destroy(buildingToPlace.gameObject);
-                    }
-                    
-                    buildingToPlace = null;
-                }
-                
+                buildingToPlace = Instantiate(
+                    buildingPrefabs[selectedBuildSlot], 
+                    cursorWorldPosition, 
+                    Quaternion.identity);
+                buildingToPlace.EnterAdjustableMode();
+                buildingToPlaceValue = buildingToPlace.GetComponent<IValuable>();
                 EventSelectBuildingSlot?.Invoke();
             }
         }
 
         public void DeselectBuildingSlot()
         {
-            SelectBuildingSlot(SLOT_INVALID);
+            if (buildingToPlace != null)
+            {
+                Destroy(buildingToPlace.gameObject);
+            }
+            
+            selectedBuildSlot = SLOT_INVALID;
+            buildingToPlace = null;
+            EventSelectBuildingSlot?.Invoke();
         }
 
         public void Inspect(PlayerInspectable newInspectable)
@@ -155,7 +171,7 @@ namespace BWD
         
         private void InputBuildPressed(InputAction.CallbackContext callbackContext)
         {
-            TryBuild();
+            DeployBuilding();
         }
 
         private void InputBuildReleased(InputAction.CallbackContext callbackContext)
@@ -182,9 +198,9 @@ namespace BWD
             
         }
 
-        private void TryBuild()
+        private void DeployBuilding()
         {
-            if (buildingToPlace != null) 
+            if (buildingToPlace != null && Money >= buildingToPlaceValue.BuyPrice) 
             {
                 Physics.SyncTransforms();
                 
@@ -198,10 +214,11 @@ namespace BWD
         private void BuildSuccessful()
         {
             buildingToPlace = null;
-            DeselectBuildingSlot();   
+            DeselectBuildingSlot();
+            Money -= buildingToPlaceValue.BuyPrice;
             Inspect(null);
         }
-
+        
         private void OnTowerDefensePhaseChange()
         {
             if (TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Defending)

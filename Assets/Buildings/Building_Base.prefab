@@ -287,7 +287,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 8310660422656769174}
   m_Father: {fileID: 3714841923111432866}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4970280599642093841
@@ -315,12 +316,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4970280599642093841}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3714841923111432866}
+  m_Father: {fileID: 7415327678024338280}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7995741885698334239
 MonoBehaviour:
@@ -355,6 +356,7 @@ GameObject:
   - component: {fileID: 3714841923111432866}
   - component: {fileID: 5558743714050052697}
   - component: {fileID: 3862468250398059625}
+  - component: {fileID: 1000664945948779212}
   m_Layer: 0
   m_Name: Building_Base
   m_TagString: Untagged
@@ -376,7 +378,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7415327678024338280}
-  - {fileID: 8310660422656769174}
   - {fileID: 4375622231487074760}
   - {fileID: 2324066107920863161}
   - {fileID: 5844760482619118543}
@@ -411,6 +412,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 0
+--- !u!114 &1000664945948779212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5865409387505503375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1eba17d4fd64007ba417916c386580b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buyPrice: 0
+  sellPrice: 0
 --- !u!1 &7302483937251615863
 GameObject:
   m_ObjectHideFlags: 0

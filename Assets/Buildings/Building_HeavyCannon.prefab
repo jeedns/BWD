@@ -197,6 +197,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1000664945948779212, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: buyPrice
+      value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000664945948779212, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: sellPrice
+      value: 400
+      objectReference: {fileID: 0}
     - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: spriteColorSettings.Array.size
       value: 2
