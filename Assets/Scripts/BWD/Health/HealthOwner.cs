@@ -15,13 +15,16 @@ namespace BWD.Health
         }
 
         public int MaxHealth => maxHealth;
-        
+
+        public GameObject LastDamageInstigator => lastDamageInstigator;
+
         public event Action<int> EventTakeDamage;
         public event Action EventDie;
         public event Action EventHealthChange;
         
         private bool isDead = false;
-
+        private GameObject lastDamageInstigator;
+        
         void Start()
         {
             SetHealth(health);    
@@ -34,16 +37,22 @@ namespace BWD.Health
             EventHealthChange?.Invoke();
         }
 
-        public void TakeDamage(int damage)
+        public void TakeDamage(int damage, GameObject causer = null, GameObject instigator = null)
         {
             if (isDead || damage <= 0)
                 return;
                 
             SetHealth(health - damage);
+
+            if (instigator != null)
+            {
+                lastDamageInstigator = instigator;
+            }
+            
             EventTakeDamage?.Invoke(damage);
         }
 
-        public void TakeHeal(int healAmount)
+        public void TakeHeal(int healAmount, GameObject causer = null, GameObject instigator = null)
         {
             if (isDead || healAmount <= 0)
                 return;

@@ -48,7 +48,7 @@ namespace BWD.Health
             SetHealth(target.gameObject, newHealth);
         }
 
-        public static void TakeDamage(this GameObject target, int damage)
+        public static void TakeDamage(this GameObject target, int damage, GameObject causer = null, GameObject instigator = null)
         {
             if (target == null)
                 return;
@@ -58,15 +58,15 @@ namespace BWD.Health
             if (damageable == null)
                 return;
             
-            damageable.TakeDamage(damage);
+            damageable.TakeDamage(damage, causer, instigator);
         }
 
-        public static void TakeDamage(this Component target, int damage)
+        public static void TakeDamage(this Component target, int damage, GameObject causer = null, GameObject instigator = null)
         {
-            TakeDamage(target.gameObject, damage);
+            TakeDamage(target.gameObject, damage, causer, instigator);
         }
 
-        public static void TakeHeal(this GameObject target, int healAmount)
+        public static void TakeHeal(this GameObject target, int healAmount, GameObject causer = null, GameObject instigator = null)
         {
             if (target == null)
                 return;
@@ -76,12 +76,12 @@ namespace BWD.Health
             if (healable == null)
                 return;
             
-            healable.TakeHeal(healAmount);
+            healable.TakeHeal(healAmount,  causer, instigator);
         }
 
-        public static void TakeHeal(this Component target, int healAmount)
+        public static void TakeHeal(this Component target, int healAmount, GameObject causer = null, GameObject instigator = null)
         {
-            TakeHeal(target.gameObject, healAmount);
+            TakeHeal(target.gameObject, healAmount, causer, instigator);
         }
     }
 }
