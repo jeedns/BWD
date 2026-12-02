@@ -50,31 +50,33 @@ namespace BWD.Buildings
             {
                 gameObject.SetActive(false);
             }
+            
+            RefreshAppereance();
         }
 
         private void OnSelectBuildingSlot()
         {
-            RefreshColor();
+            RefreshAppereance();
+        }
+
+        private void OnFree()
+        {
+            RefreshAppereance();
+        }
+
+        private void OnObstructed()
+        {
+            RefreshAppereance();
+        }
+
+        private void RefreshAppereance()
+        {
+            spriteRenderer.color = obstruction.IsObstructed ?  obstructed : freeColor;  
             spriteRenderer.gameObject.SetActive(PlayerController.Instance.BuildingToPlace != null);
             spriteRenderer.transform.position = ObstructionCollider.transform.position + new Vector3(
                 ObstructionCollider.offset.x, 
                 ObstructionCollider.offset.y, 
                 0);
-        }
-
-        private void OnFree()
-        {
-            RefreshColor();
-        }
-
-        private void OnObstructed()
-        {
-            RefreshColor();
-        }
-
-        private void RefreshColor()
-        {
-            spriteRenderer.color = obstruction.IsObstructed ?  obstructed : freeColor;   
         }
     }
 }
