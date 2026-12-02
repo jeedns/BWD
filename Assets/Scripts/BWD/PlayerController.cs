@@ -25,15 +25,15 @@ namespace BWD
         
         public Building[] BuildingPrefabs => buildingPrefabs.ToArray();
         public PlayerBase PlayerBase => playerBase;
-        public Building SelectedBuilding => selectedBuilding;
+        public Building BuildingToPlace => buildingToPlace;
         public int Money => money;
         
         public static event Action EventSelectBuildingSlot;
         
-        private const int SELECTION_INVALID = -1;
+        private const int SLOT_INVALID = -1;
         
-        private int selectedBuildSlot = SELECTION_INVALID;
-        private Building selectedBuilding;
+        private int selectedBuildSlot = SLOT_INVALID;
+        private Building buildingToPlace;
         private Vector2 cursorWorldPosition;
         
         protected override void Awake()
@@ -77,14 +77,14 @@ namespace BWD
         void Update()
         {
             UpdateCursorPosition();
-            UpdateSelectedBuildPosition();
+            UpdateBuildingToPlacePosition();
         }
 
-        private void UpdateSelectedBuildPosition()
+        private void UpdateBuildingToPlacePosition()
         {
-            if (selectedBuilding != null)
+            if (buildingToPlace != null)
             {
-                selectedBuilding.transform.position = cursorWorldPosition;
+                buildingToPlace.transform.position = cursorWorldPosition;
             }
         }
 
@@ -123,13 +123,13 @@ namespace BWD
 
         private void TryBuild()
         {
-            if (selectedBuilding != null) 
+            if (buildingToPlace != null) 
             {
                 Physics.SyncTransforms();
                 
-                if (selectedBuilding.BuildOnCurrentPosition())
+                if (buildingToPlace.BuildOnCurrentPosition())
                 {
-                    selectedBuilding = null;
+                    buildingToPlace = null;
                     DeselectBuildingSlot();
                 }
             }
@@ -137,7 +137,7 @@ namespace BWD
 
         public void SelectBuildingSlot(int newSlot)
         {
-            if ((TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building || newSlot == SELECTION_INVALID) && 
+            if ((TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building || newSlot == SLOT_INVALID) && 
                 newSlot != selectedBuildSlot && 
                 selectedBuildSlot < buildingPrefabs.Count)
             {
@@ -145,20 +145,20 @@ namespace BWD
 
                 if (selectedBuildSlot >= 0)
                 {
-                    selectedBuilding = Instantiate(
+                    buildingToPlace = Instantiate(
                         buildingPrefabs[selectedBuildSlot], 
                         cursorWorldPosition, 
                         Quaternion.identity);
-                    selectedBuilding.EnterAdjustableMode();
+                    buildingToPlace.EnterAdjustableMode();
                 }
                 else
                 {
-                    if (selectedBuilding != null)
+                    if (buildingToPlace != null)
                     {
-                        Destroy(selectedBuilding.gameObject);
+                        Destroy(buildingToPlace.gameObject);
                     }
                     
-                    selectedBuilding = null;
+                    buildingToPlace = null;
                 }
                 
                 EventSelectBuildingSlot?.Invoke();
@@ -167,7 +167,7 @@ namespace BWD
 
         public void DeselectBuildingSlot()
         {
-            SelectBuildingSlot(SELECTION_INVALID);
+            SelectBuildingSlot(SLOT_INVALID);
         }
 
         private void OnTowerDefensePhaseChange()

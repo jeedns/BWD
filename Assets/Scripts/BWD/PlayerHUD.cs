@@ -39,7 +39,7 @@ namespace BWD
         private void RefreshInventoryUI()
         {
             inventoryUIRoot.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building && 
-                                      PlayerController.Instance.SelectedBuilding == null);
+                                      PlayerController.Instance.BuildingToPlace == null);
         }
     }
 }

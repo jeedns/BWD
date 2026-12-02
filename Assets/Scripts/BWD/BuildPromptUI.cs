@@ -19,12 +19,12 @@ namespace BWD
             if (mainCamera == null)
                 return;
             
-            bool isPlacingBuilding = PlayerController.Instance.SelectedBuilding != null;
+            bool isPlacingBuilding = PlayerController.Instance.BuildingToPlace != null;
             root.gameObject.SetActive(isPlacingBuilding);
 
             if (isPlacingBuilding)
             {
-                root.position =  mainCamera.WorldToScreenPoint(PlayerController.Instance.SelectedBuilding.transform.position);
+                root.position =  mainCamera.WorldToScreenPoint(PlayerController.Instance.BuildingToPlace.transform.position);
             }
         }
     }

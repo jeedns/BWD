@@ -55,7 +55,7 @@ namespace BWD.Buildings
         private void OnSelectBuildingSlot()
         {
             RefreshColor();
-            spriteRenderer.gameObject.SetActive(PlayerController.Instance.SelectedBuilding != null);
+            spriteRenderer.gameObject.SetActive(PlayerController.Instance.BuildingToPlace != null);
             spriteRenderer.transform.position = ObstructionCollider.transform.position + new Vector3(
                 ObstructionCollider.offset.x, 
                 ObstructionCollider.offset.y, 
