@@ -1,10 +1,11 @@
+using BWD.Valuables;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace BWD.Buildings
 {
-    public class UIBuildingItem : MonoBehaviour
+    public class BuildingItemUI : MonoBehaviour
     {
         [SerializeField] private Button button;
         [SerializeField] private int ownedSlot;
@@ -12,6 +13,8 @@ namespace BWD.Buildings
         [Header("Display")] 
         [SerializeField] private TMP_Text nameText;
         [SerializeField] private Image iconImage;
+        [SerializeField] private TMP_Text moneyText;
+        [SerializeField] private string moneyFormat = "${0}";
 
         void Awake()
         {
@@ -44,6 +47,12 @@ namespace BWD.Buildings
                 if (iconImage != null)
                 {
                     iconImage.sprite = buildablePrefabs[ownedSlot].DisplaySprite;
+                }
+
+                if (moneyText != null)
+                {
+                    IValuable valuable = buildablePrefabs[ownedSlot].GetComponent<IValuable>();
+                    moneyText.text = string.Format(moneyFormat, valuable == null ? "0" : valuable.BuyPrice.ToString());
                 }
             }
         }
