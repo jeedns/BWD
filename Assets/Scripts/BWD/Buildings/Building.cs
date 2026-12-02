@@ -12,14 +12,18 @@ namespace BWD.Buildings
 
         public event Action EventStateChange;
 
+        public GameObject Owner
+        {   get => owner; set => owner = value; }
+
         public string DisplayName => displayName;
         public Sprite DisplaySprite => displaySprite;
         public string Description => description;
         public Obstruction  Obstruction => obstruction;
         public BuildingState CurrentState => currentState;
         
+        private GameObject owner;
         private BuildingState currentState = BuildingState.Built;
-
+        
         void Start()
         {
             OnStateSet();

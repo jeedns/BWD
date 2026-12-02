@@ -75,6 +75,7 @@ namespace BWD
                     cursorWorldPosition, 
                     Quaternion.identity);
                 buildingToPlace.EnterAdjustableMode();
+                buildingToPlace.Owner = gameObject;
                 buildingToPlaceValue = buildingToPlace.GetComponent<IValuable>();
                 EventSelectBuildingSlot?.Invoke();
             }

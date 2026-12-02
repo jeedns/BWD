@@ -70,7 +70,7 @@ namespace BWD
         {
             if (Target != null && building.CurrentState == BuildingState.Built)
             {
-                Target.TakeDamage(damage);
+                Target.TakeDamage(damage, gameObject, building.Owner);
                 cosmetics.OnFire(Target.transform.position);
             }
         }
