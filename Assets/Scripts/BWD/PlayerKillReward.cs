@@ -1,7 +1,8 @@
 using System;
+using BWD.Health;
 using UnityEngine;
 
-namespace BWD.Health
+namespace BWD
 {
     public class PlayerKillReward : MonoBehaviour
     {
