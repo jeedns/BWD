@@ -92,5 +92,38 @@ PrefabInstance:
     - {fileID: 2219975090720645058, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 9001045394725647264, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5755634102067410222}
   m_SourcePrefab: {fileID: 100100000, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+--- !u!1 &6253464297201252027 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9001045394725647264, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+  m_PrefabInstance: {fileID: 3036243900647671067}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5755634102067410222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6253464297201252027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f922008d4f7e43fbbc1e8496fe9118b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthOwner: {fileID: 6336077067099127585}
+  moneyReward: 100
+--- !u!114 &6336077067099127585 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9064799612656433722, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+  m_PrefabInstance: {fileID: 3036243900647671067}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6253464297201252027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c6948879fa340279b2a5862ae9a3a7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
