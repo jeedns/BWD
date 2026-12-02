@@ -35,6 +35,41 @@ namespace BWD
         private int selectedBuildSlot = SLOT_INVALID;
         private Building buildingToPlace;
         private Vector2 cursorWorldPosition;
+               
+        public void SelectBuildingSlot(int newSlot)
+        {
+            if ((TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building || newSlot == SLOT_INVALID) && 
+                newSlot != selectedBuildSlot && 
+                selectedBuildSlot < buildingPrefabs.Count)
+            {
+                selectedBuildSlot = newSlot;
+
+                if (selectedBuildSlot >= 0)
+                {
+                    buildingToPlace = Instantiate(
+                        buildingPrefabs[selectedBuildSlot], 
+                        cursorWorldPosition, 
+                        Quaternion.identity);
+                    buildingToPlace.EnterAdjustableMode();
+                }
+                else
+                {
+                    if (buildingToPlace != null)
+                    {
+                        Destroy(buildingToPlace.gameObject);
+                    }
+                    
+                    buildingToPlace = null;
+                }
+                
+                EventSelectBuildingSlot?.Invoke();
+            }
+        }
+
+        public void DeselectBuildingSlot()
+        {
+            SelectBuildingSlot(SLOT_INVALID);
+        }
         
         protected override void Awake()
         {
@@ -133,41 +168,6 @@ namespace BWD
                     DeselectBuildingSlot();
                 }
             }
-        }
-
-        public void SelectBuildingSlot(int newSlot)
-        {
-            if ((TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building || newSlot == SLOT_INVALID) && 
-                newSlot != selectedBuildSlot && 
-                selectedBuildSlot < buildingPrefabs.Count)
-            {
-                selectedBuildSlot = newSlot;
-
-                if (selectedBuildSlot >= 0)
-                {
-                    buildingToPlace = Instantiate(
-                        buildingPrefabs[selectedBuildSlot], 
-                        cursorWorldPosition, 
-                        Quaternion.identity);
-                    buildingToPlace.EnterAdjustableMode();
-                }
-                else
-                {
-                    if (buildingToPlace != null)
-                    {
-                        Destroy(buildingToPlace.gameObject);
-                    }
-                    
-                    buildingToPlace = null;
-                }
-                
-                EventSelectBuildingSlot?.Invoke();
-            }
-        }
-
-        public void DeselectBuildingSlot()
-        {
-            SelectBuildingSlot(SLOT_INVALID);
         }
 
         private void OnTowerDefensePhaseChange()
