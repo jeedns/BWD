@@ -386,6 +386,10 @@ PrefabInstance:
       value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 7011181499011203129, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: inspectable
+      value: 
+      objectReference: {fileID: 4404273985704030509}
+    - target: {fileID: 7011181499011203129, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: radiusTargetDetection
       value: 
       objectReference: {fileID: 4277892980933992222}
@@ -473,6 +477,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3714841923111432866, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
   m_PrefabInstance: {fileID: 1733984391962259168}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4404273985704030509 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2670430366146928589, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+  m_PrefabInstance: {fileID: 1733984391962259168}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e15d6d370774829b425824fbe5f99fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &6139750353963908281 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
