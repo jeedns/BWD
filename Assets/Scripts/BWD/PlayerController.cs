@@ -132,8 +132,8 @@ namespace BWD
         {
             if (playerTierOwner.UpgradePrice <= Money)
             {
-                playerTierOwner.Upgrade();
                 Money -= playerTierOwner.UpgradePrice;
+                playerTierOwner.Upgrade();
             }
         }
         
