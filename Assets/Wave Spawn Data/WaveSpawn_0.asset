@@ -16,6 +16,8 @@ MonoBehaviour:
   - initialTimer:
       duration: 0
     interval:
-      duration: 0
+      duration: 1
     enemyPrefabs:
+    - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
+    - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
     - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}

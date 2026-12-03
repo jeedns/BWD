@@ -191,6 +191,7 @@ namespace BWD
 
         private void InputBuildReleased(InputAction.CallbackContext callbackContext)
         {
+            
         }
         
         private void InputCancelBuildReleased(InputAction.CallbackContext obj)
@@ -200,6 +201,7 @@ namespace BWD
 
         private void InputCancelBuildPressed(InputAction.CallbackContext obj)
         {
+            Inspect(null);
         }
         
         private void InputPausePressed(InputAction.CallbackContext callbackContext)

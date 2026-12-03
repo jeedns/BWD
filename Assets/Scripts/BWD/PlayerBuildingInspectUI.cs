@@ -21,23 +21,49 @@ namespace BWD
         [SerializeField] private TextSetting descriptionSetting;
         [SerializeField] private TextSetting sellPriceSetting;
         [SerializeField] private Button sellButton;
+        [SerializeField] private Button stopInspectButton;
 
         private Building building;
 
         void Awake()
         {
+            TowerDefenseGameState.EventPhaseChange += OnTowerDefensePhaseChange;
+            
             if (sellButton != null)
             {
                 sellButton.onClick.AddListener(OnSellButtonClicked);    
+            }
+            
+            if (stopInspectButton != null)
+            {
+                stopInspectButton.onClick.AddListener(OnStopInspectButtonClicked);
             }
         }
 
         void OnDestroy()
         {
+            TowerDefenseGameState.EventPhaseChange -= OnTowerDefensePhaseChange;
+            
             if (sellButton != null)
             {
                 sellButton.onClick.RemoveListener(OnSellButtonClicked);    
             }
+            
+            if (stopInspectButton != null)
+            {
+                stopInspectButton.onClick.RemoveListener(OnStopInspectButtonClicked);
+            }
+        }
+
+
+        private void OnTowerDefensePhaseChange()
+        {
+            RefreshSellButton();
+        }
+
+        private void OnStopInspectButtonClicked()
+        {
+            PlayerController.Instance.Inspect(null);
         }
 
         void Start()
@@ -60,6 +86,7 @@ namespace BWD
             InitTextSetting(nameSetting, building.DisplayName);
             InitTextSetting(descriptionSetting, building.Description);
             InitTextSetting(sellPriceSetting, buildingValuable == null ? string.Empty : buildingValuable.SellPrice.ToString());
+            RefreshSellButton();
         }
 
         private void InitTextSetting(TextSetting setting, string content)
@@ -68,6 +95,14 @@ namespace BWD
             {
                 setting.Renderer.text = string.Format(setting.Format, content);
             }            
+        }
+
+        private void RefreshSellButton()
+        {
+            if (sellButton != null)
+            {
+                sellButton.gameObject.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building);
+            }
         }
         
         private void OnSellButtonClicked()
