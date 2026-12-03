@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using BWD.Buildings;
 using BWD.Valuables;
 using UnityEngine;
@@ -123,6 +122,15 @@ namespace BWD
                 IValuable buildingValue = building.GetComponent<IValuable>();
                 Money += buildingValue == null ? 0 : buildingValue.SellPrice;
                 Destroy(building.gameObject);
+            }
+        }
+
+        public void UpgradePlayerTierOwner(PlayerTierOwner playerTierOwner)
+        {
+            if (playerTierOwner.UpgradePrice <= Money)
+            {
+                playerTierOwner.Upgrade();
+                Money -= playerTierOwner.UpgradePrice;
             }
         }
         

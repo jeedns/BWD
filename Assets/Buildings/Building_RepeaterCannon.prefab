@@ -353,6 +353,38 @@ PrefabInstance:
       propertyPath: m_IncludeLayers.m_Bits
       value: 128
       objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: baseRange
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: baseSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: baseDamage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: rangeIncrement
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: speedIncrement
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: damageIncrement
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: baseUpgradePrice
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: upgradePriceIncrement
+      value: 300
+      objectReference: {fileID: 0}
     - target: {fileID: 7011181499011203129, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: radiusTargetDetection
       value: 

@@ -1,6 +1,5 @@
 using System;
 using BWD.Buildings;
-using BWD.Health;
 using BWD.Valuables;
 using TMPro;
 using UnityEngine;
@@ -20,24 +19,66 @@ namespace BWD
         [SerializeField] private TextSetting nameSetting;
         [SerializeField] private TextSetting descriptionSetting;
         [SerializeField] private TextSetting sellPriceSetting;
+        [SerializeField] private TextSetting tierSetting;
+        [SerializeField] private TextSetting upgradeSetting;
+        [SerializeField] private TextSetting damageSetting;
+        [SerializeField] private TextSetting speedSetting;
+        [SerializeField] private TextSetting rangeSetting;
         [SerializeField] private Button sellButton;
+        [SerializeField] private Button upgradeButton;
         [SerializeField] private Button stopInspectButton;
 
         private Building building;
+        private PlayerTierOwner playerTierOwner;
 
         void Awake()
         {
+            building = PlayerController.Instance.CurrentInspectable.GetComponentInParent<Building>();
+            
             TowerDefenseGameState.EventPhaseChange += OnTowerDefensePhaseChange;
             
             if (sellButton != null)
             {
                 sellButton.onClick.AddListener(OnSellButtonClicked);    
             }
+
+            if (upgradeButton != null)
+            {
+                upgradeButton.onClick.AddListener(OnUpgradeButtonClicked);
+            }
             
             if (stopInspectButton != null)
             {
                 stopInspectButton.onClick.AddListener(OnStopInspectButtonClicked);
             }
+            
+            if (PlayerController.Instance.CurrentInspectable == null)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+            
+            if (building == null)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+            
+
+            IValuable buildingValuable = building.GetComponent<IValuable>();
+            RefreshText(nameSetting, building.DisplayName);
+            RefreshText(descriptionSetting, building.Description);
+            RefreshText(sellPriceSetting, buildingValuable == null ? string.Empty : buildingValuable.SellPrice.ToString());
+            RefreshSellButton();
+            
+            playerTierOwner = building.GetComponent<PlayerTierOwner>();
+            
+            if (playerTierOwner != null)
+            {
+                playerTierOwner.EventStatsChange += OnPlayerTierStatsChange;
+            }
+            
+            RefreshTierStats();
         }
 
         void OnDestroy()
@@ -49,12 +90,40 @@ namespace BWD
                 sellButton.onClick.RemoveListener(OnSellButtonClicked);    
             }
             
+            if (upgradeButton != null)
+            {
+                upgradeButton.onClick.AddListener(OnUpgradeButtonClicked);
+            }
+            
             if (stopInspectButton != null)
             {
                 stopInspectButton.onClick.RemoveListener(OnStopInspectButtonClicked);
             }
+
+            playerTierOwner.EventStatsChange -= OnPlayerTierStatsChange;
         }
 
+        private void OnUpgradeButtonClicked()
+        {
+            PlayerController.Instance.UpgradePlayerTierOwner(playerTierOwner);
+        }
+
+        private void OnPlayerTierStatsChange()
+        {
+            RefreshTierStats();
+        }
+
+        private void RefreshTierStats()
+        {
+            if (playerTierOwner != null)
+            {
+                RefreshText(tierSetting, playerTierOwner.CurrentTierPoint);
+                RefreshText(upgradeSetting, playerTierOwner.UpgradePrice);
+                RefreshText(damageSetting, playerTierOwner.Damage);
+                RefreshText(speedSetting, playerTierOwner.Speed);
+                RefreshText(rangeSetting, playerTierOwner.Range);
+            }       
+        }
 
         private void OnTowerDefensePhaseChange()
         {
@@ -66,30 +135,7 @@ namespace BWD
             PlayerController.Instance.Inspect(null);
         }
 
-        void Start()
-        {
-            if (PlayerController.Instance.CurrentInspectable == null)
-            {
-                gameObject.SetActive(false);
-                return;
-            }
-            
-            building = PlayerController.Instance.CurrentInspectable.GetComponentInParent<Building>();
-
-            if (building == null)
-            {
-                gameObject.SetActive(false);
-                return;
-            }
-
-            IValuable buildingValuable = building.GetComponent<IValuable>();
-            InitTextSetting(nameSetting, building.DisplayName);
-            InitTextSetting(descriptionSetting, building.Description);
-            InitTextSetting(sellPriceSetting, buildingValuable == null ? string.Empty : buildingValuable.SellPrice.ToString());
-            RefreshSellButton();
-        }
-
-        private void InitTextSetting(TextSetting setting, string content)
+        private void RefreshText(TextSetting setting, object content)
         {
             if (setting.Renderer.text != null)
             {

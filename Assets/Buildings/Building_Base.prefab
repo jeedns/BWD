@@ -441,14 +441,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentTierPoint: 1
-  baseDamage: 12
-  baseSpeed: 1
-  baseRange: 6
-  damageIncrement: 2
-  speedIncrement: 0.5
-  rangeIncrement: 2
-  baseUpgradePrice: 400
-  upgradePriceIncrement: 200
+  maxTierPoint: 3
+  baseDamage: 0
+  baseSpeed: 0
+  baseRange: 0
+  damageIncrement: 0
+  speedIncrement: 0
+  rangeIncrement: 0
+  baseUpgradePrice: 0
+  upgradePriceIncrement: 0
 --- !u!1 &7302483937251615863
 GameObject:
   m_ObjectHideFlags: 0
