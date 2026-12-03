@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemyMinion_Joe
       objectReference: {fileID: 0}
+    - target: {fileID: 6336077067099127585, guid: 9faacb5d159816740a63c287a637c435, type: 3}
+      propertyPath: health
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6336077067099127585, guid: 9faacb5d159816740a63c287a637c435, type: 3}
+      propertyPath: maxHealth
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 8006063139404709328, guid: 9faacb5d159816740a63c287a637c435, type: 3}
+      propertyPath: moveSpeed
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

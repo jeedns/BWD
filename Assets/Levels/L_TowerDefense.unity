@@ -154010,6 +154010,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2931675365783663382, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: money
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 2963056604771082698, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
       propertyPath: m_Creator
       value: 
@@ -154810,9 +154814,37 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8794520422446376795, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: sortedWaveSpawnData.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8794520422446376795, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: 'sortedWaveSpawnData.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 43b47b3ea5296c14dac42dfee9308e5b, type: 2}
+    - target: {fileID: 8794520422446376795, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: 'sortedWaveSpawnData.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: b659c603752d7f745b4eab360814549a, type: 2}
+    - target: {fileID: 8794520422446376795, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: 'sortedWaveSpawnData.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 29c763da812920e468881fc948c64031, type: 2}
+    - target: {fileID: 8794520422446376795, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: 'sortedWaveSpawnData.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9fc622cafd14c8848aea72985e5993fe, type: 2}
+    - target: {fileID: 8794520422446376795, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: 'sortedWaveSpawnData.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 532e1cd484fe5404d98dd5cd5fc0502b, type: 2}
     - target: {fileID: 9139655834743361401, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
       propertyPath: phase
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9139655834743361401, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
+      propertyPath: currentWaveNum
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

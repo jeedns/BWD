@@ -72,17 +72,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5755634102067410222, guid: 9faacb5d159816740a63c287a637c435, type: 3}
+      propertyPath: moneyReward
+      value: 150
+      objectReference: {fileID: 0}
     - target: {fileID: 6253464297201252027, guid: 9faacb5d159816740a63c287a637c435, type: 3}
       propertyPath: m_Name
       value: EnemyMinion_Runner
       objectReference: {fileID: 0}
     - target: {fileID: 6336077067099127585, guid: 9faacb5d159816740a63c287a637c435, type: 3}
       propertyPath: health
-      value: 6
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 6336077067099127585, guid: 9faacb5d159816740a63c287a637c435, type: 3}
       propertyPath: maxHealth
-      value: 6
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 8006063139404709328, guid: 9faacb5d159816740a63c287a637c435, type: 3}
       propertyPath: moveSpeed

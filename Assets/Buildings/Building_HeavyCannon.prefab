@@ -125,7 +125,7 @@ PrefabInstance:
       objectReference: {fileID: 8677766478331803326}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: baseFireIntervalDuration
-      value: 2
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: fireIntervalTimer.duration
@@ -359,7 +359,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: baseDamage
-      value: 12
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: rangeIncrement
@@ -367,11 +367,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: speedIncrement
-      value: 0.5
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: damageIncrement
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: baseUpgradePrice

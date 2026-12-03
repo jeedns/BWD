@@ -88,6 +88,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 9064799612656433722, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+      propertyPath: health
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 9064799612656433722, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
+      propertyPath: maxHealth
+      value: 15
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2219975090720645058, guid: bb8c084590059a649b0bdd43eb470c17, type: 3}
     m_RemovedGameObjects: []
