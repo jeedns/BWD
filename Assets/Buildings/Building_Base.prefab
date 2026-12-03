@@ -503,7 +503,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: -393138073083422209, guid: 1e7385aba36594c429a9485444a664dd, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e6d9d2e29222f744b9495c611a630157, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -668,7 +668,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   building: {fileID: 5558743714050052697}
   radiusTargetDetection: {fileID: 0}
-  inspectable: {fileID: 0}
+  inspectable: {fileID: 2265161301765223466}
   root: {fileID: 1549597444931126925}
   scaleFactor: 1
 --- !u!1 &9151779844001256388
