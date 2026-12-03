@@ -18,6 +18,8 @@ namespace BWD
         {
             readyButton.onClick.AddListener(OnReadyButtonClicked);
             TowerDefenseGameState.EventPhaseChange += OnPhaseChange;
+            PlayerController.EventSelectBuildingSlot += OnPlayerSelectBuildingSlot;
+            PlayerController.EventInspect += OnPlayerInspect;
         }
 
         void Start()
@@ -29,6 +31,8 @@ namespace BWD
         {
             readyButton.onClick.RemoveListener(OnReadyButtonClicked);
             TowerDefenseGameState.EventPhaseChange -= OnPhaseChange;
+            PlayerController.EventSelectBuildingSlot += OnPlayerSelectBuildingSlot;
+            PlayerController.EventInspect += OnPlayerInspect;
         }
 
         private void OnPhaseChange()
@@ -51,12 +55,24 @@ namespace BWD
                 phaseText.text = string.Format(phaseContent);
             }
             
-            readyButton.gameObject.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building);
+            readyButton.gameObject.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building &&
+                                             PlayerController.Instance.BuildingToPlace == null &&
+                                             PlayerController.Instance.CurrentInspectable == null);
         }
         
         private void OnReadyButtonClicked()
         {
             TowerDefenseGameState.Instance.SetPhase(TowerDefensePhase.Defending);    
+        }
+        
+        private void OnPlayerInspect()
+        {
+            Refresh();
+        }
+
+        private void OnPlayerSelectBuildingSlot()
+        {
+            Refresh();
         }
     }
 }
