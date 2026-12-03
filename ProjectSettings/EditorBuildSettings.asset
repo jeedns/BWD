@@ -4,7 +4,10 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Levels/L_TowerDefense.unity
+    guid: 2ccc6f2e98b22a8499dcfd4a17027160
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 340bd9d6f9f18114c9625587573ecdf8, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: afb1423766156eb4886a777e795719da, type: 3}
