@@ -28,13 +28,13 @@ namespace BWD
         {
             SpawnWaveEnemy(prefab, spawnPoint.position, spawnPoint.rotation);
         }
-
-        public void RecordWaveEnemy(WaveEnemyTracker tracker)
+        
+        private void AddRecordedEnemies(int num)
         {
-            if (tracker == null)
-                return;
-            
-            recordedWaveEnemies++;
+            if (num > 0)
+            {
+                recordedWaveEnemies += num;
+            }
         }
 
         public void RemoveWaveEnemy(WaveEnemyTracker tracker)
@@ -105,10 +105,11 @@ namespace BWD
 
             WaveSpawnData selectedSpawn = sortedWaveSpawnData[Mathf.Min(sortedWaveSpawnData.Length - 1, towerDefenseGameState.CurrentWaveNum)];
             waveBatches = selectedSpawn.WaveBatches;
-
+            
             foreach (WaveBatch waveBatch in waveBatches)
             {
                 waveBatch.RunBatch();
+                AddRecordedEnemies(waveBatch.WavePrefabs.Length);
             }
             
             towerDefenseGameState.SetPhase(TowerDefensePhase.Defending);
