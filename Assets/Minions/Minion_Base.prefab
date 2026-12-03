@@ -414,7 +414,7 @@ MonoBehaviour:
   healthOwner: {fileID: 9064799612656433722}
   movement: {fileID: 4988202489462257867}
   killAfterMovementFinishes: 1
-  killDelay: 3
+  killDelay: 0.5
 --- !u!114 &8938375809435187775
 MonoBehaviour:
   m_ObjectHideFlags: 0
