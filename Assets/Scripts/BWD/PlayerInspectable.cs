@@ -11,6 +11,7 @@ namespace BWD
 
         public event Action<bool> EventInspect;
         
+        public bool BeingInspected => beingInspected;
         public GameObject UIPrefab { get => uiPrefab; set => uiPrefab = value; }
 
         private bool beingInspected;
@@ -48,5 +49,9 @@ namespace BWD
             PlayerController.Instance.Inspect(this);
         }
 
+        public virtual bool CanInspect()
+        {
+            return !beingInspected;
+        }
     }
 }

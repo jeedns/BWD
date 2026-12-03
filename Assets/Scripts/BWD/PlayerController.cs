@@ -97,6 +97,9 @@ namespace BWD
         {
             if (newInspectable != currentInspectable)
             {
+                if (newInspectable != null && !newInspectable.CanInspect())
+                    return;
+                
                 if (currentInspectableUI != null)
                 {
                     Destroy(currentInspectableUI);
