@@ -23,6 +23,8 @@ namespace BWD
             {
                 inspectable.EventInspect += OnInspect;
             }
+
+            radiusTargetDetection.EventRangeChange += OnRangeChange;
         }
 
         void OnDestroy()
@@ -33,11 +35,18 @@ namespace BWD
             {
                 inspectable.EventInspect -= OnInspect;
             }
+            
+            radiusTargetDetection.EventRangeChange -= OnRangeChange;
+        }
+
+        private void OnRangeChange()
+        {
+            Refresh();
         }
 
         private void OnInspect(bool newBeingInspected)
         {
-            beingInspected = newBeingInspected;
+            beingInspected = newBeingInspected; 
             Refresh();
         }
 

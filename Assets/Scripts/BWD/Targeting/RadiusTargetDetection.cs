@@ -11,15 +11,12 @@ namespace BWD.Targeting
 
         private CircleCollider2D circleCollider2D;
 
-        public float Range
+        public override void SetRange(float newRange)
         {
-            get => circleCollider2D.radius;
-            set
-            {
-                circleCollider2D.radius = value;
-                Physics2D.SyncTransforms();
-            }
+            circleCollider2D.radius = newRange;
+            base.SetRange(newRange);
         }
+        
         void Awake()
         {
             circleCollider2D = GetComponent<CircleCollider2D>();

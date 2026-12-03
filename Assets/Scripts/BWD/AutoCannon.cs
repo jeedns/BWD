@@ -55,7 +55,7 @@ namespace BWD
         {
             damage = tierOwner.Damage;
             fireIntervalTimer.Duration = baseFireIntervalDuration / tierOwner.Speed;
-            targetsContainer.Range = baseFireIntervalDuration / tierOwner.Range;
+            targetsContainer.SetRange(tierOwner.Range);
         }
 
         void Update()

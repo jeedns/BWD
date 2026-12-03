@@ -121,7 +121,7 @@ PrefabInstance:
       objectReference: {fileID: 8677766478331803326}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: baseFireIntervalDuration
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: fireIntervalTimer.duration
@@ -327,7 +327,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: description
-      value: The repeater cannon deals 5 damage every 0.4 seconds.
+      value: Fires rapidly. Kills everything that passes by.
       objectReference: {fileID: 0}
     - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: displayName
@@ -453,6 +453,10 @@ PrefabInstance:
       propertyPath: spriteColorSettings.Array.data[1].VisualRenderer
       value: 
       objectReference: {fileID: 4498705449228244847}
+    - target: {fileID: 8328190488724664299, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 2.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

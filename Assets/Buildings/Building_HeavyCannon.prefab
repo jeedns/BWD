@@ -322,8 +322,12 @@ PrefabInstance:
       value: BuildingCosmetics
       objectReference: {fileID: 0}
     - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: description
+      value: Has a really long range. Hurts pretty bad.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: displayName
-      value: Repeater Cannon
+      value: Heavy Cannon
       objectReference: {fileID: 0}
     - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: displaySprite
