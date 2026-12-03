@@ -48,9 +48,9 @@ namespace BWD
 
         protected virtual void RefreshStats()
         {
-            damage = baseDamage + damageIncrement * currentTierPoint;
-            range = baseRange + rangeIncrement * rangeIncrement;
-            speed = baseSpeed + speedIncrement * speedIncrement;
+            damage = baseDamage + damageIncrement * (currentTierPoint - 1);
+            range = baseRange + rangeIncrement * (currentTierPoint - 1);
+            speed = baseSpeed + speedIncrement * (currentTierPoint - 1);
             EventStatsChange?.Invoke();
         }
     }

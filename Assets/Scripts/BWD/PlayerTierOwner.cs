@@ -13,7 +13,7 @@ namespace BWD
         
         protected override void RefreshStats()
         {
-            upgradePrice = baseUpgradePrice + upgradePriceIncrement * CurrentTierPoint;
+            upgradePrice = baseUpgradePrice + upgradePriceIncrement * (CurrentTierPoint - 1);
             base.RefreshStats();
         }
     }
