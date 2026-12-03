@@ -31,8 +31,8 @@ namespace BWD
         {
             readyButton.onClick.RemoveListener(OnReadyButtonClicked);
             TowerDefenseGameState.EventPhaseChange -= OnPhaseChange;
-            PlayerController.EventSelectBuildingSlot += OnPlayerSelectBuildingSlot;
-            PlayerController.EventInspect += OnPlayerInspect;
+            PlayerController.EventSelectBuildingSlot -= OnPlayerSelectBuildingSlot;
+            PlayerController.EventInspect -= OnPlayerInspect;
         }
 
         private void OnPhaseChange()
