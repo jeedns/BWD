@@ -43,7 +43,7 @@ namespace BWD
 
         public virtual bool CanUpgrade()
         {
-            return currentTierPoint <= maxTierPoint;
+            return currentTierPoint < maxTierPoint;
         }
 
         protected virtual void RefreshStats()
