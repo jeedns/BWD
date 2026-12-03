@@ -41,13 +41,15 @@ namespace BWD
 
         private void DefendFinished()
         {
-            currentWaveNum = Mathf.Min(currentWaveNum + 1, winningWave);
-            PlayerController.instance.Money += moneyReward;
-
             if (currentWaveNum == winningWave)
             {
                 FinishGame(true);
+                return;
             }
+            
+            currentWaveNum = Mathf.Min(currentWaveNum + 1, winningWave);
+            PlayerController.instance.Money += moneyReward;
+
         }
 
         public void FinishGame(bool won)
