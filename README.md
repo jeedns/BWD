@@ -1,25 +1,33 @@
-# [Your Game Title]
+# Zombie TD Game
 
 ## Game Overview
-Describe your game in a few sentences. What is the genre? What is the core mechanic?
-What does the player do, and what is the win/lose condition?
-Write this as if explaining to someone who has never seen your game.
+Defend your base against waves of zombies. Build and upgrade towers using the resources you are given. Don’t let zombies in, and survive 5 waves to win. 
 
 ## How to Run
-Step-by-step instructions to run your build.
-
--Engine & version used:
--Build location: /Build/ or [link]
+* Engine & version used: Unity 6000.0.75f1
+* Run Zombie TD Game.exe in the /Build folder, or download and extract the build from https://github.com/jeedns/BWD/releases/latest
+* Wave 0 starts in a Defend phase, has a pre-built tower, and basic enemies to introduce the gameplay mechanics.
+* During the building phase, click on a tower to inspect and upgrade it. The right mouse button can also close the inspect window. Select and build available towers. Towers can’t overlap each other and can’t be placed within the minions' path or outside of the level’s boundary.
+* Click on the ready button when finished building to start the defend phase.
 
 ## Technical Decisions
-Explain the significant technical choices you made and why.
-Examples: how you structured game state, what architecture patterns you applied,
-why you made specific system design decisions, what you deliberately chose NOT to do.
+Game State and Phases:
+* TowerDefenseGameState owns the current phase. Phase changes are broadcast through the EventPhaseChange.
+
+Waves:
+* Wave enemies spawn with the WaveEnemyTracker component attached to notify the WaveHandler when they are destroyed.
+* Waves spawn in batches. Each batch has an initial delay before spawning and an interval delay between spawns.
+* The ScriptableObject is used to save the wave batches for easier manipulation.
+
+Modular Components and Interfaces:
+* Gameplay systems such as the health system, team system, targeting system, and valuables are made out of components and interfaces to make them reusable.
 
 ## What I Would Do With More Time
-Be specific. List the features, systems, or fixes you would prioritize
-if you had an extra 2–3 days. This tells us how you think even for unfinished work.
+* Pause and main menu implementation.
+* Fix ineffective wave spawn system containing large arrays of enemy prefabs.
+* Game balancing and more gameplay content. Implement more tower types, enemy types, and player-sided minions.
 
 ## Known Issues
-List any bugs or incomplete features you are aware of.
-An honest list here is valued over leaving the reviewer to discover them silently.
+Bugs & Flaws:
+* Sprite order when multiple sprites occupy the same position (Dragging preview buildings over minions and other buildings, minions passing through each other).
+* Cancelled pause system and main menu.
