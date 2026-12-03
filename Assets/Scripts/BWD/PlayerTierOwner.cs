@@ -16,5 +16,10 @@ namespace BWD
             upgradePrice = baseUpgradePrice + upgradePriceIncrement * (CurrentTierPoint - 1);
             base.RefreshStats();
         }
+
+        public override bool CanUpgrade()
+        {
+            return base.CanUpgrade() && TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building;
+        }
     }
 }

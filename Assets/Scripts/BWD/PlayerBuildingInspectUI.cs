@@ -80,6 +80,7 @@ namespace BWD
             }
             
             RefreshTierStats();
+            RefreshUpgradeButton();
         }
 
         void OnDestroy()
@@ -133,6 +134,7 @@ namespace BWD
         private void OnTowerDefensePhaseChange()
         {
             RefreshSellButton();
+            RefreshUpgradeButton();
         }
 
         private void OnStopInspectButtonClicked()
