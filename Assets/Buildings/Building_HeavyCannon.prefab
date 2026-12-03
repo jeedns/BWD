@@ -120,6 +120,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6139750353963908281}
     - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
+      propertyPath: tierOwner
+      value: 
+      objectReference: {fileID: 8677766478331803326}
+    - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
+      propertyPath: baseFireIntervalDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7104415901234050456, guid: a3938e9db96c5f348883400291475792, type: 3}
       propertyPath: fireIntervalTimer.duration
       value: 1.5
       objectReference: {fileID: 0}
@@ -204,6 +212,14 @@ PrefabInstance:
     - target: {fileID: 1000664945948779212, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: sellPrice
       value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2453921661670523902, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: baseSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2453921661670523902, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: baseDamage
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3694467637959863601, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: spriteColorSettings.Array.size
@@ -422,6 +438,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a536d660f9b49878e7c88d2e6d3e8b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8677766478331803326 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6952932463198410846, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+  m_PrefabInstance: {fileID: 1733984391962259168}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b25d5d269d88463ca876295a32d7c29f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!4 &9149292038233531784 stripped

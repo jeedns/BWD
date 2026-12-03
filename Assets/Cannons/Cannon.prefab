@@ -78,12 +78,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 425a990aef2141968e685098f4b506e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tierOwner: {fileID: 0}
   building: {fileID: 0}
-  damage: 5
   targetsContainerObject: {fileID: 6243644578346134697}
   aimingPivot: {fileID: 7398822061246402491}
-  fireIntervalTimer:
-    duration: 0.5
+  baseFireIntervalDuration: 0
   cosmetics:
     bulletTrace: {fileID: 6715505002700032565}
 --- !u!114 &6715505002700032565

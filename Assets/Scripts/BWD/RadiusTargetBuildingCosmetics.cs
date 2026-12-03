@@ -52,7 +52,7 @@ namespace BWD
                 return;
             
             root.gameObject.SetActive(beingInspected || building.CurrentState == BuildingState.Adjustable);
-            root.localScale = Vector3.one * scaleFactor * radiusTargetDetection.Radius;
+            root.localScale = Vector3.one * scaleFactor * radiusTargetDetection.Range;
         }
     }
 }

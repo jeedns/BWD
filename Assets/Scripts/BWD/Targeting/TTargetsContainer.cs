@@ -8,6 +8,7 @@ namespace BWD.Targeting
     {
         public Target PrimaryTarget => primaryTarget;
         public Target[] TargetCandidates => targetCandidates.ToArray();
+        public float Range { get; set; }
         
         public event Action EventPrimaryTargetChange;
         public event Action EventCandidatesChange;

@@ -21,27 +21,41 @@ namespace BWD
                 }
             }
         }
-        
+
+        [SerializeField] private TierOwner tierOwner;
         [SerializeField] private Building building;
-        [SerializeField] private int damage = 5;
         [SerializeField] private GameObject targetsContainerObject;
         [SerializeField] private Transform aimingPivot;
-        [SerializeField] private Timer fireIntervalTimer;
+        [SerializeField] private float baseFireIntervalDuration;
         [SerializeField] private Cosmetics cosmetics;
         
-        private TTargetsContainer targetsContainer;
-
-        private GameObject Target => targetsContainer.PrimaryTarget.GameObject;
+        public int UpgradeCostIncrement { get; set; }
+        public int BaseUpgradeCost { get; set; }
         
+        private GameObject Target => targetsContainer.PrimaryTarget.GameObject;
+
+        private int damage;
+        private Timer fireIntervalTimer = new Timer();
+        private TTargetsContainer targetsContainer;
+            
         void Awake()
         {
             targetsContainer = targetsContainerObject.GetComponent<TTargetsContainer>();
             building.EventStateChange += OnBuildingStateChange;
+            tierOwner.EventStatsChange += OnTierStatsChange;
         }
 
         void OnDestroy()
         {
             building.EventStateChange -= OnBuildingStateChange;
+            tierOwner.EventStatsChange -= OnTierStatsChange;
+        }
+
+        private void OnTierStatsChange()
+        {
+            damage = tierOwner.Damage;
+            fireIntervalTimer.Duration = baseFireIntervalDuration / tierOwner.Speed;
+            targetsContainer.Range = baseFireIntervalDuration / tierOwner.Range;
         }
 
         void Update()

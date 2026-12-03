@@ -343,6 +343,7 @@ GameObject:
   - component: {fileID: 3862468250398059625}
   - component: {fileID: 1000664945948779212}
   - component: {fileID: 2265161301765223466}
+  - component: {fileID: 6952932463198410846}
   m_Layer: 0
   m_Name: Building_Base
   m_TagString: Untagged
@@ -427,6 +428,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   uiPrefab: {fileID: 8894863356060638656, guid: 9c42b42b02306a14c8dba4b09488ac2a, type: 3}
   inspectButton: {fileID: 5692583682250921113}
+--- !u!114 &6952932463198410846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5865409387505503375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b25d5d269d88463ca876295a32d7c29f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentTierPoint: 1
+  baseDamage: 12
+  baseSpeed: 1
+  baseRange: 6
+  damageIncrement: 2
+  speedIncrement: 0.5
+  rangeIncrement: 2
+  baseUpgradePrice: 400
+  upgradePriceIncrement: 200
 --- !u!1 &7302483937251615863
 GameObject:
   m_ObjectHideFlags: 0
