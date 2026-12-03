@@ -117,7 +117,8 @@ namespace BWD
 
         public void SellBuilding(Building building)
         {
-            if (building != null && building.Owner == gameObject)
+            if (building != null && building.Owner == gameObject && 
+                TowerDefenseGameState.instance.Phase == TowerDefensePhase.Building)
             {
                 IValuable buildingValue = building.GetComponent<IValuable>();
                 Money += buildingValue == null ? 0 : buildingValue.SellPrice;
