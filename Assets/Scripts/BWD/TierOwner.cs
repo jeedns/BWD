@@ -6,6 +6,7 @@ namespace BWD
     public class TierOwner : MonoBehaviour
     {
         [SerializeField, Min(1)] private int currentTierPoint = 1;
+        [SerializeField] private int maxTierPoint = 3;
         [SerializeField] private int baseDamage;
         [SerializeField] private float baseSpeed;
         [SerializeField] private float baseRange;
@@ -32,9 +33,17 @@ namespace BWD
 
         public virtual void Upgrade()
         {
-            currentTierPoint++;
+            if (!CanUpgrade())
+                return;
+            
+            currentTierPoint = Mathf.Min(currentTierPoint + 1, maxTierPoint);
             RefreshStats();
             EventUpgrade?.Invoke();
+        }
+
+        public virtual bool CanUpgrade()
+        {
+            return currentTierPoint <= maxTierPoint;
         }
 
         protected virtual void RefreshStats()
