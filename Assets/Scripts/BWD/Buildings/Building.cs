@@ -5,6 +5,7 @@ namespace BWD.Buildings
 {
     public class Building : MonoBehaviour
     {
+        [SerializeField] private GameObject owner;
         [SerializeField] private string displayName;
         [SerializeField] private Sprite displaySprite;
         [SerializeField] private string description;
@@ -21,7 +22,6 @@ namespace BWD.Buildings
         public Obstruction  Obstruction => obstruction;
         public BuildingState CurrentState => currentState;
         
-        private GameObject owner;
         private BuildingState currentState = BuildingState.Built;
         
         void Start()

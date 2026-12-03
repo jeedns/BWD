@@ -302,6 +302,10 @@ PrefabInstance:
       value: BuildingCosmetics
       objectReference: {fileID: 0}
     - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
+      propertyPath: description
+      value: The repeater cannon deals 5 damage every 0.4 seconds.
+      objectReference: {fileID: 0}
+    - target: {fileID: 5558743714050052697, guid: 14cc0060a716713418d4a6ac9892501d, type: 3}
       propertyPath: displayName
       value: Repeater Cannon
       objectReference: {fileID: 0}

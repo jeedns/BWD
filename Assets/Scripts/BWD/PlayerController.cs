@@ -36,7 +36,7 @@ namespace BWD
             {
                 if (money != value)
                 {
-                    money = value;
+                    money = Mathf.Max(0, value);
                     EventMoneyChange?.Invoke();
                 }
             }
@@ -53,6 +53,7 @@ namespace BWD
         private Vector2 cursorWorldPosition;
         private PlayerInspectable currentInspectable;
         private GameObject currentInspectableUI;
+        private Camera mainCamera;
         private IValuable buildingToPlaceValue;
 
         public bool CanAffordValuable(GameObject target)
@@ -107,9 +108,20 @@ namespace BWD
                 if (currentInspectable != null && currentInspectable.UIPrefab != null)
                 {
                     currentInspectableUI = Instantiate(currentInspectable.UIPrefab, inspectableUIParent);
+                    currentInspectableUI.transform.position = mainCamera.WorldToScreenPoint(currentInspectable.transform.position);
                 }
                 
-            EventInspect?.Invoke();
+                EventInspect?.Invoke();
+            }
+        }
+
+        public void SellBuilding(Building building)
+        {
+            if (building != null && building.Owner == gameObject)
+            {
+                IValuable buildingValue = building.GetComponent<IValuable>();
+                Money += buildingValue == null ? 0 : buildingValue.SellPrice;
+                Destroy(building.gameObject);
             }
         }
         
@@ -119,6 +131,7 @@ namespace BWD
             inputSettings.Asset.Enable();
             inputSettings.BuildAction.action.Enable();
             inputSettings.PauseAction.action.Enable();
+            mainCamera = Camera.main;
             BindInputs();
 
             TowerDefenseGameState.EventPhaseChange += OnTowerDefensePhaseChange;
@@ -167,7 +180,7 @@ namespace BWD
 
         private void UpdateCursorPosition()
         {
-            cursorWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            cursorWorldPosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         }
         
         private void InputBuildPressed(InputAction.CallbackContext callbackContext)
@@ -177,7 +190,6 @@ namespace BWD
 
         private void InputBuildReleased(InputAction.CallbackContext callbackContext)
         {
-            Inspect(null);
         }
         
         private void InputCancelBuildReleased(InputAction.CallbackContext obj)

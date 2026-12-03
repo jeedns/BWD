@@ -221,7 +221,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5844760482619118543}
-  - component: {fileID: 5859337588868980267}
   m_Layer: 0
   m_Name: Inspectable
   m_TagString: Untagged
@@ -245,20 +244,6 @@ Transform:
   - {fileID: 8974236361202728336}
   m_Father: {fileID: 3714841923111432866}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5859337588868980267
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3542495043657444212}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a4a8af8ffd0470898ccadc580063993, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  uiPrefab: {fileID: 0}
-  inspectButton: {fileID: 5692583682250921113}
 --- !u!1 &4867489796724484058
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,6 +342,7 @@ GameObject:
   - component: {fileID: 5558743714050052697}
   - component: {fileID: 3862468250398059625}
   - component: {fileID: 1000664945948779212}
+  - component: {fileID: 2265161301765223466}
   m_Layer: 0
   m_Name: Building_Base
   m_TagString: Untagged
@@ -395,6 +381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a536d660f9b49878e7c88d2e6d3e8b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  owner: {fileID: 0}
   displayName: 
   displaySprite: {fileID: 0}
   description: 
@@ -426,6 +413,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buyPrice: 0
   sellPrice: 0
+--- !u!114 &2265161301765223466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5865409387505503375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a4a8af8ffd0470898ccadc580063993, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  uiPrefab: {fileID: 8894863356060638656, guid: 9c42b42b02306a14c8dba4b09488ac2a, type: 3}
+  inspectButton: {fileID: 5692583682250921113}
 --- !u!1 &7302483937251615863
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,7 +668,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   building: {fileID: 5558743714050052697}
   radiusTargetDetection: {fileID: 0}
-  inspectable: {fileID: 5859337588868980267}
+  inspectable: {fileID: 0}
   root: {fileID: 1549597444931126925}
   scaleFactor: 1
 --- !u!1 &9151779844001256388
