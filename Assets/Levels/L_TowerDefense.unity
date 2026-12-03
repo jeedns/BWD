@@ -152829,12 +152829,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 457798273}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 13, z: 23}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 20.5, z: 0}
   m_LocalScale: {x: 48, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1915148532}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &457798275
 BoxCollider2D:
@@ -153062,11 +153062,11 @@ Transform:
   m_GameObject: {fileID: 800490412}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.70710576, w: 0.70710784}
-  m_LocalPosition: {x: -23.5, y: -3.5, z: 23}
+  m_LocalPosition: {x: -23.5, y: 4, z: 0}
   m_LocalScale: {x: 17.999166, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1915148532}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!61 &800490414
 BoxCollider2D:
@@ -153196,11 +153196,11 @@ Transform:
   m_GameObject: {fileID: 1089982718}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.70710576, w: 0.70710784}
-  m_LocalPosition: {x: -23.5, y: 9.5, z: 23}
+  m_LocalPosition: {x: -23.5, y: 17, z: 0}
   m_LocalScale: {x: 5.998581, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1915148532}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!61 &1089982720
 BoxCollider2D:
@@ -153334,12 +153334,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1543734248}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -13, z: 23}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -5.5, z: 0}
   m_LocalScale: {x: 48, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1915148532}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1543734250
 BoxCollider2D:
@@ -153480,11 +153480,11 @@ Transform:
   m_GameObject: {fileID: 1814368196}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.70710576, w: 0.70710784}
-  m_LocalPosition: {x: 23.5, y: -9.5, z: 23}
+  m_LocalPosition: {x: 23.5, y: -2, z: 0}
   m_LocalScale: {x: 5.999122, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1915148532}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!61 &1814368198
 BoxCollider2D:
@@ -153614,11 +153614,11 @@ Transform:
   m_GameObject: {fileID: 1824515935}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.70710576, w: 0.70710784}
-  m_LocalPosition: {x: 23.5, y: 3.5, z: 23}
+  m_LocalPosition: {x: 23.5, y: 11, z: 0}
   m_LocalScale: {x: 17.999166, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1915148532}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!61 &1824515937
 BoxCollider2D:
@@ -153721,11 +153721,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!4 &1915148532 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-  m_PrefabInstance: {fileID: 5399101724636205081}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1980179994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153736,11 +153731,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3142840266242808898, guid: e2c594953ede74149bb23fb28aa1a763, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.5
+      value: -18
       objectReference: {fileID: 0}
     - target: {fileID: 3142840266242808898, guid: e2c594953ede74149bb23fb28aa1a763, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.34
+      value: 10.5
       objectReference: {fileID: 0}
     - target: {fileID: 3142840266242808898, guid: e2c594953ede74149bb23fb28aa1a763, type: 3}
       propertyPath: m_LocalPosition.z
@@ -153780,7 +153775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5293496876450620015, guid: e2c594953ede74149bb23fb28aa1a763, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6139750353963908281, guid: e2c594953ede74149bb23fb28aa1a763, type: 3}
       propertyPath: owner
@@ -154817,29 +154812,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9139655834743361401, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
       propertyPath: phase
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 457798274}
-    - targetCorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1543734249}
-    - targetCorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1824515936}
-    - targetCorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1089982719}
-    - targetCorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1814368197}
-    - targetCorrespondingSourceObject: {fileID: 2876187262249039506, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 800490413}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2b72c71a3c969004ca3575686477554d, type: 3}
 --- !u!1660057539 &9223372036854775807
@@ -154850,3 +154827,9 @@ SceneRoots:
   - {fileID: 1980179994}
   - {fileID: 85092744}
   - {fileID: 712141917}
+  - {fileID: 457798274}
+  - {fileID: 1543734249}
+  - {fileID: 1824515936}
+  - {fileID: 1089982719}
+  - {fileID: 1814368197}
+  - {fileID: 800490413}

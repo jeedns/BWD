@@ -447,17 +447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sortedWaveSpawnData:
-  - WaveBatches:
-    - initialTimer:
-        duration: 0
-      interval:
-        duration: 2
-      enemyPrefabs:
-      - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
-      - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
-      - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
-      - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
-      - {fileID: 8987696796879853999, guid: ab35c6a6c2ae9824fb95803b8792138d, type: 3}
+  - {fileID: 11400000, guid: 278303654b5064243afe4cec8c88b07a, type: 2}
   towerDefenseGameState: {fileID: 9139655834743361401}
   spawnPoint: {fileID: 8088595290675214499}
 --- !u!1 &9054393503506636621

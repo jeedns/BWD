@@ -7,7 +7,7 @@ namespace BWD
 {
     public class WaveHandler : SingletonComponent<WaveHandler>
     {
-        [SerializeField] private WaveSpawn[] sortedWaveSpawnData;
+        [SerializeField] private WaveSpawnData[] sortedWaveSpawnData;
         [SerializeField] private TowerDefenseGameState towerDefenseGameState;
         [SerializeField] private Transform spawnPoint;
         
@@ -103,7 +103,7 @@ namespace BWD
                 return;
             }
 
-            WaveSpawn selectedSpawn = sortedWaveSpawnData[Mathf.Min(sortedWaveSpawnData.Length - 1, towerDefenseGameState.CurrentWaveNum)];
+            WaveSpawnData selectedSpawn = sortedWaveSpawnData[Mathf.Min(sortedWaveSpawnData.Length - 1, towerDefenseGameState.CurrentWaveNum)];
             waveBatches = selectedSpawn.WaveBatches;
 
             foreach (WaveBatch waveBatch in waveBatches)
