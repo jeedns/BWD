@@ -25,6 +25,11 @@ namespace BWD
         {
             PlayerController.EventInspect -= OnPlayerInspect;
             inspectButton.onClick.RemoveListener(OnInspectButtonClicked);
+
+            if (beingInspected)
+            {
+                PlayerController.Instance.Inspect(null);
+            }
         }
 
         private void OnPlayerInspect()
