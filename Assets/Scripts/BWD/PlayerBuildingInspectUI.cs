@@ -76,6 +76,7 @@ namespace BWD
             if (playerTierOwner != null)
             {
                 playerTierOwner.EventStatsChange += OnPlayerTierStatsChange;
+                playerTierOwner.EventUpgrade += OnUpgrade;
             }
             
             RefreshTierStats();
@@ -100,7 +101,11 @@ namespace BWD
                 stopInspectButton.onClick.RemoveListener(OnStopInspectButtonClicked);
             }
 
-            playerTierOwner.EventStatsChange -= OnPlayerTierStatsChange;
+            if (playerTierOwner != null)
+            {
+                playerTierOwner.EventStatsChange -= OnPlayerTierStatsChange;
+                playerTierOwner.EventUpgrade += OnUpgrade;
+            }
         }
 
         private void OnUpgradeButtonClicked()
@@ -150,10 +155,23 @@ namespace BWD
                 sellButton.gameObject.SetActive(TowerDefenseGameState.Instance.Phase == TowerDefensePhase.Building);
             }
         }
+
+        private void RefreshUpgradeButton()
+        {
+            if (upgradeButton != null && playerTierOwner != null)
+            {
+                upgradeButton.gameObject.SetActive(playerTierOwner.CanUpgrade());
+            }
+        }
         
         private void OnSellButtonClicked()
         {
             PlayerController.Instance.SellBuilding(building);
+        }
+
+        private void OnUpgrade()
+        {
+            RefreshUpgradeButton();
         }
     }
 }
